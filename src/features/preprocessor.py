@@ -109,6 +109,23 @@ def extract_academic_features(
     return base
 
 
+def _validate_finite_numeric_columns(df: pd.DataFrame, cols: list, context: str):
+    """Rejects NaN, +Inf, -Inf, or non-numeric values in required numeric columns."""
+    for col in cols:
+        if col not in df.columns:
+            continue
+        raw_series = df[col]
+        if raw_series.isna().any():
+            raise ValueError(
+                f"Invalid non-finite value (NaN/missing) in '{col}' ({context})."
+            )
+        series = pd.to_numeric(raw_series, errors="coerce")
+        if series.isna().any() or not np.isfinite(series.to_numpy(dtype=float)).all():
+            raise ValueError(
+                f"Invalid non-finite value (+Inf, -Inf, or non-numeric) in '{col}' ({context})."
+            )
+
+
 def engineer_multimodal_features(
     master_df: pd.DataFrame,
     weekly_df: Optional[pd.DataFrame] = None,
@@ -119,12 +136,64 @@ def engineer_multimodal_features(
     Enriches master_df with additional trajectory and interaction features
     derived strictly from existing tables (no leakage).
 
-    When strict=True (default for both training and serving), required social/temporal
-    trajectory features ('sentiment_trend_slope', 'late_term_spsvi_delta') must either
-    be computed from 'posts_df' / 'weekly_df' or already be present as non-null values
-    in master_df. Silent zero-substitution is rejected with a ValueError.
+    When strict=True (default for both training and serving):
+    - Rejects NaN, +Inf, and -Inf in numeric inputs.
+    - Rejects conflicting raw + precomputed inputs (e.g., both posts_df and sentiment_trend_slope).
+    - Requires social/weekly trajectory features via raw tables or non-null precomputed values.
     """
     df = master_df.copy()
+
+    if strict:
+        _validate_finite_numeric_columns(
+            df,
+            [
+                "mean_assessment_score",
+                "min_assessment_score",
+                "total_vle_clicks",
+                "spsvi_score",
+            ],
+            context="student_features",
+        )
+        weekly_sids = set(weekly_df["id_student"].unique()) if (weekly_df is not None and not weekly_df.empty) else set()
+        if not weekly_sids:
+            if "late_term_spsvi_delta" not in df.columns or df["late_term_spsvi_delta"].isna().any():
+                raise ValueError(
+                    "Missing or non-finite (NaN) required weekly trajectory feature 'late_term_spsvi_delta': "
+                    "provide 'weekly_df' (or 'weekly_records') or a pre-computed finite 'late_term_spsvi_delta'."
+                )
+            _validate_finite_numeric_columns(df, ["late_term_spsvi_delta"], context="student_features")
+        else:
+            missing_w_mask = ~df["id_student"].isin(weekly_sids)
+            if missing_w_mask.any():
+                if "late_term_spsvi_delta" not in df.columns or df.loc[missing_w_mask, "late_term_spsvi_delta"].isna().any():
+                    raise ValueError(
+                        "Missing or non-finite (NaN) required weekly trajectory feature 'late_term_spsvi_delta' for students without weekly_df."
+                    )
+            if "late_term_spsvi_delta" in df.columns:
+                non_null_w = df[df["late_term_spsvi_delta"].notna()]
+                if not non_null_w.empty:
+                    _validate_finite_numeric_columns(non_null_w, ["late_term_spsvi_delta"], context="student_features")
+
+        post_sids = set(posts_df["id_student"].unique()) if (posts_df is not None and not posts_df.empty and "sentiment_polarity" in posts_df.columns) else set()
+        if not post_sids:
+            if "sentiment_trend_slope" not in df.columns or df["sentiment_trend_slope"].isna().any():
+                raise ValueError(
+                    "Missing or non-finite (NaN) required social-behaviour feature 'sentiment_trend_slope': "
+                    "provide 'posts_df' (or 'social_posts') or a pre-computed finite 'sentiment_trend_slope'. "
+                    "Silent zero substitution is disabled."
+                )
+            _validate_finite_numeric_columns(df, ["sentiment_trend_slope"], context="student_features")
+        else:
+            missing_p_mask = ~df["id_student"].isin(post_sids)
+            if missing_p_mask.any():
+                if "sentiment_trend_slope" not in df.columns or df.loc[missing_p_mask, "sentiment_trend_slope"].isna().any():
+                    raise ValueError(
+                        "Missing or non-finite (NaN) required social-behaviour feature 'sentiment_trend_slope' for students without posts_df."
+                    )
+            if "sentiment_trend_slope" in df.columns:
+                non_null_p = df[df["sentiment_trend_slope"].notna()]
+                if not non_null_p.empty:
+                    _validate_finite_numeric_columns(non_null_p, ["sentiment_trend_slope"], context="student_features")
 
     if "negative_post_ratio" in df.columns and "positive_post_ratio" in df.columns:
         df["neg_to_pos_post_ratio"] = (df["negative_post_ratio"] + 0.01) / (df["positive_post_ratio"] + 0.01)
@@ -133,6 +202,14 @@ def engineer_multimodal_features(
         df["clicks_per_credit"] = df["total_vle_clicks"] / (df["studied_credits"].replace(0, 60))
 
     if weekly_df is not None and not weekly_df.empty:
+        if strict:
+            w_overlap = df["id_student"].isin(weekly_df["id_student"].unique())
+            if "late_term_spsvi_delta" in df.columns and df.loc[w_overlap, "late_term_spsvi_delta"].notna().any():
+                raise ValueError(
+                    "Conflicting inputs: provide either 'weekly_df'/'weekly_records' OR precomputed "
+                    "'late_term_spsvi_delta', not both."
+                )
+            _validate_finite_numeric_columns(weekly_df, ["week", "vle_clicks", "spsvi_weekly"], context="weekly_df")
         w_sorted = weekly_df.sort_values(["id_student", "week"])
         if "spsvi_weekly" in w_sorted.columns:
             deltas = {}
@@ -140,7 +217,11 @@ def engineer_multimodal_features(
                 early = grp[grp["week"] <= 4]["spsvi_weekly"].mean()
                 late = grp[grp["week"] >= 9]["spsvi_weekly"].mean()
                 deltas[sid] = float((late if pd.notna(late) else 0.0) - (early if pd.notna(early) else 0.0))
-            df["late_term_spsvi_delta"] = df["id_student"].map(deltas).fillna(0.0)
+            mapped_delta = df["id_student"].map(deltas)
+            if "late_term_spsvi_delta" in df.columns:
+                df["late_term_spsvi_delta"] = df["late_term_spsvi_delta"].combine_first(mapped_delta).fillna(0.0)
+            else:
+                df["late_term_spsvi_delta"] = mapped_delta.fillna(0.0)
 
         if "vle_clicks" in w_sorted.columns and "vle_clicks_slope" not in df.columns:
             slopes = {}
@@ -168,6 +249,14 @@ def engineer_multimodal_features(
         df["vle_cv"] = df["vle_click_std"] / ((df["total_vle_clicks"] / 12.0) + 1e-5)
 
     if posts_df is not None and not posts_df.empty and "sentiment_polarity" in posts_df.columns:
+        if strict:
+            p_overlap = df["id_student"].isin(posts_df["id_student"].unique())
+            if "sentiment_trend_slope" in df.columns and df.loc[p_overlap, "sentiment_trend_slope"].notna().any():
+                raise ValueError(
+                    "Conflicting inputs: provide either 'posts_df'/'social_posts' OR precomputed "
+                    "'sentiment_trend_slope', not both."
+                )
+            _validate_finite_numeric_columns(posts_df, ["week", "sentiment_polarity"], context="posts_df")
         wk_sent = posts_df.groupby(["id_student", "week"])["sentiment_polarity"].mean().reset_index()
         s_slopes = {}
         for sid, grp in wk_sent.groupby("id_student"):
@@ -175,7 +264,11 @@ def engineer_multimodal_features(
                 grp["week"].values.astype(float),
                 grp["sentiment_polarity"].values.astype(float),
             )
-        df["sentiment_trend_slope"] = df["id_student"].map(s_slopes).fillna(0.0)
+        mapped_slope = df["id_student"].map(s_slopes)
+        if "sentiment_trend_slope" in df.columns:
+            df["sentiment_trend_slope"] = df["sentiment_trend_slope"].combine_first(mapped_slope).fillna(0.0)
+        else:
+            df["sentiment_trend_slope"] = mapped_slope.fillna(0.0)
     elif "sentiment_trend_slope" not in df.columns or df["sentiment_trend_slope"].isna().any():
         if strict:
             raise ValueError(

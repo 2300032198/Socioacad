@@ -1,5 +1,12 @@
+import math
 from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
+
+
+def _check_finite_floats(model_obj: BaseModel):
+    for name, val in model_obj.__dict__.items():
+        if isinstance(val, float) and not math.isfinite(val):
+            raise ValueError(f"Field '{name}' must be a finite number (NaN/Inf/-Inf not allowed).")
 
 
 class SocialPostItem(BaseModel):
@@ -7,12 +14,22 @@ class SocialPostItem(BaseModel):
     week: int = Field(..., ge=1, le=52)
     sentiment_polarity: float = Field(..., ge=-1.0, le=1.0)
 
+    @model_validator(mode="after")
+    def validate_finite(self):
+        _check_finite_floats(self)
+        return self
+
 
 class WeeklyRecordItem(BaseModel):
     id_student: Optional[int] = None
     week: int = Field(..., ge=1, le=52)
     vle_clicks: float = Field(default=0.0, ge=0.0)
     spsvi_weekly: float = Field(..., ge=0.0, le=1.0)
+
+    @model_validator(mode="after")
+    def validate_finite(self):
+        _check_finite_floats(self)
+        return self
 
 
 class StudentFeaturePayload(BaseModel):
@@ -64,6 +81,19 @@ class StudentFeaturePayload(BaseModel):
     weekly_records: Optional[List[WeeklyRecordItem]] = Field(
         default=None, description="Optional weekly sequence records used to compute late_term_spsvi_delta"
     )
+
+    @model_validator(mode="after")
+    def validate_finite_and_no_conflicts(self):
+        _check_finite_floats(self)
+        if self.social_posts and self.sentiment_trend_slope is not None:
+            raise ValueError(
+                "Conflicting inputs: provide either 'social_posts' OR precomputed 'sentiment_trend_slope', not both."
+            )
+        if self.weekly_records and self.late_term_spsvi_delta is not None:
+            raise ValueError(
+                "Conflicting inputs: provide either 'weekly_records' OR precomputed 'late_term_spsvi_delta', not both."
+            )
+        return self
 
 
 class BatchPredictionRequest(BaseModel):

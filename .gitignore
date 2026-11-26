@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/socioacad_support.db
+catboost_info/
+reports/pipeline.log

@@ -55,24 +55,25 @@ def _get_bundle() -> Dict[str, Any]:
 
 
 def _extract_payload_tables(payloads):
-    """Extracts student DataFrame plus optional posts_df and weekly_df from API payloads."""
+    """Extracts student DataFrame plus optional posts_df and weekly_df isolated per batch row."""
     rows = []
     post_rows = []
     weekly_rows = []
     for idx, p in enumerate(payloads):
         d = p.model_dump()
         sid = d.get("id_student") if d.get("id_student") is not None else idx
-        d["id_student"] = sid
+        d["_orig_id_student"] = sid
+        d["id_student"] = idx
         posts = d.pop("social_posts", None)
         weeks = d.pop("weekly_records", None)
         rows.append(d)
         if posts:
             for item in posts:
-                item["id_student"] = item.get("id_student") if item.get("id_student") is not None else sid
+                item["id_student"] = idx
                 post_rows.append(item)
         if weeks:
             for item in weeks:
-                item["id_student"] = item.get("id_student") if item.get("id_student") is not None else sid
+                item["id_student"] = idx
                 weekly_rows.append(item)
     df = pd.DataFrame(rows)
     posts_df = pd.DataFrame(post_rows) if post_rows else None
@@ -90,6 +91,8 @@ def _score_dataframe(
         enriched = engineer_multimodal_features(df, weekly_df=weekly_df, posts_df=posts_df, strict=True)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
+    if "_orig_id_student" in enriched.columns:
+        enriched["id_student"] = enriched.pop("_orig_id_student")
     X_trans = bundle["pipeline"].transform(enriched)
     raw_prob = bundle["model"].predict_proba(X_trans)[:, 1]
     cal_prob = bundle["calibrator"].predict_proba(raw_prob.reshape(-1, 1))[:, 1]

@@ -314,6 +314,23 @@ def render_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any]], th
         sentiment_trend_slope = c21.slider("Weekly Sentiment Trend Slope", -0.5, 0.5, 0.0, 0.01)
         late_term_spsvi_delta = c22.slider("Late-Term SPSVI Delta (W9-12 minus W1-4)", -0.5, 0.5, 0.0, 0.01)
 
+        with st.expander("Additional Behavioral & Network Features (Documented Cohort-Median Defaults)"):
+            st.caption("Explicitly exposed secondary features initialized to observed cohort medians; adjust as needed.")
+            e1, e2, e3 = st.columns(3)
+            avg_submission_date = e1.number_input("Avg Submission Date (days)", min_value=0.0, max_value=120.0, value=56.5, step=0.5)
+            vle_click_std = e2.number_input("VLE Weekly Click Std", min_value=0.0, max_value=100.0, value=15.0, step=0.5)
+            engagement_diversity = e3.number_input("Engagement Diversity (Entropy)", min_value=0.0, max_value=3.0, value=1.85, step=0.05)
+
+            e4, e5, e6 = st.columns(3)
+            negative_post_ratio = e4.slider("Negative Post Ratio", 0.0, 1.0, 0.30, 0.01)
+            positive_post_ratio = e5.slider("Positive Post Ratio", 0.0, 1.0, 0.55, 0.01)
+            degree_centrality = e6.number_input("Peer Degree Centrality", min_value=0.0, max_value=1.0, value=0.005, step=0.001, format="%.4f")
+
+            e7, e8, e9 = st.columns(3)
+            betweenness_centrality = e7.number_input("Betweenness Centrality", min_value=0.0, max_value=1.0, value=0.004, step=0.001, format="%.4f")
+            pagerank = e8.number_input("Peer PageRank", min_value=0.0, max_value=1.0, value=0.001, step=0.0005, format="%.4f")
+            clustering_coefficient = e9.slider("Clustering Coefficient", 0.0, 1.0, 0.37, 0.01)
+
         submitted = st.form_submit_button("Run Risk Prediction", type="primary")
 
     if submitted:
@@ -333,23 +350,23 @@ def render_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any]], th
             "disability": disability,
             "mean_assessment_score": float(mean_assessment_score),
             "min_assessment_score": float(min_assessment_score),
-            "avg_submission_date": 56.5,
+            "avg_submission_date": float(avg_submission_date),
             "total_vle_clicks": float(total_vle_clicks),
-            "vle_click_std": 15.0,
+            "vle_click_std": float(vle_click_std),
             "total_late_night_clicks": float(total_vle_clicks * vle_late_night_fraction),
             "vle_late_night_fraction": float(vle_late_night_fraction),
             "mean_sentiment": float(mean_sentiment),
             "sentiment_std": float(sentiment_std),
-            "negative_post_ratio": 0.30,
-            "positive_post_ratio": 0.55,
+            "negative_post_ratio": float(negative_post_ratio),
+            "positive_post_ratio": float(positive_post_ratio),
             "posting_frequency": float(posting_frequency),
             "late_night_ratio": float(late_night_ratio),
             "avg_response_latency_hrs": float(avg_response_latency_hrs),
-            "engagement_diversity": 1.85,
-            "degree_centrality": 0.005,
-            "betweenness_centrality": 0.004,
-            "pagerank": 0.001,
-            "clustering_coefficient": 0.37,
+            "engagement_diversity": float(engagement_diversity),
+            "degree_centrality": float(degree_centrality),
+            "betweenness_centrality": float(betweenness_centrality),
+            "pagerank": float(pagerank),
+            "clustering_coefficient": float(clustering_coefficient),
             "spsvi_score": float(spsvi_score),
             "sentiment_trend_slope": float(sentiment_trend_slope),
             "late_term_spsvi_delta": float(late_term_spsvi_delta),
