@@ -1,0 +1,126 @@
+{
+  "version": "v1.1.0",
+  "created_at": "2026-11-26T07:44:00.241296+00:00",
+  "best_deployable_model": "CatBoost_Tuned",
+  "dataset_version": "6167df3b2d33c5ae",
+  "feature_count": 57,
+  "feature_names": [
+    "num_of_prev_attempts",
+    "studied_credits",
+    "mean_assessment_score",
+    "min_assessment_score",
+    "avg_submission_date",
+    "total_vle_clicks",
+    "vle_click_std",
+    "total_late_night_clicks",
+    "vle_late_night_fraction",
+    "mean_sentiment",
+    "sentiment_std",
+    "negative_post_ratio",
+    "positive_post_ratio",
+    "posting_frequency",
+    "late_night_ratio",
+    "avg_response_latency_hrs",
+    "engagement_diversity",
+    "degree_centrality",
+    "betweenness_centrality",
+    "pagerank",
+    "clustering_coefficient",
+    "spsvi_score",
+    "vle_decay_ratio",
+    "vle_clicks_slope",
+    "vle_zero_activity_weeks",
+    "vle_cv",
+    "sentiment_trend_slope",
+    "late_term_spsvi_delta",
+    "neg_to_pos_post_ratio",
+    "clicks_per_credit",
+    "code_module_AAA",
+    "code_module_BBB",
+    "code_module_CCC",
+    "code_module_DDD",
+    "code_presentation_2013J",
+    "code_presentation_2014J",
+    "gender_F",
+    "gender_M",
+    "highest_education_A Level or Equivalent",
+    "highest_education_HE Qualification",
+    "highest_education_Lower Than A Level",
+    "highest_education_Post Graduate Qualification",
+    "imd_band_0-10%",
+    "imd_band_10-20%",
+    "imd_band_20-30%",
+    "imd_band_30-40%",
+    "imd_band_40-50%",
+    "imd_band_50-60%",
+    "imd_band_60-70%",
+    "imd_band_70-80%",
+    "imd_band_80-90%",
+    "imd_band_90-100%",
+    "age_band_0-35",
+    "age_band_35-55",
+    "age_band_55<=",
+    "disability_N",
+    "disability_Y"
+  ],
+  "optimal_threshold": 0.27,
+  "validation_report": {
+    "initial_rows": 1200,
+    "initial_cols": 40,
+    "duplicate_rows_removed": 0,
+    "duplicate_ids_removed": 0,
+    "missing_values_total": 0,
+    "leakage_cols_stripped": []
+  },
+  "holdout_metrics": {
+    "accuracy": 0.8833333333333333,
+    "balanced_accuracy": 0.8471254869554952,
+    "precision_macro": 0.7966905458581375,
+    "precision_at_risk": 0.6415094339622641,
+    "recall_macro": 0.8471254869554952,
+    "recall_at_risk": 0.7906976744186046,
+    "f1_macro": 0.8177083333333334,
+    "f1_weighted": 0.8878906250000002,
+    "f1_at_risk": 0.7083333333333334,
+    "auc_roc": 0.9400306929524258,
+    "auc_pr": 0.7937007394491391,
+    "brier_score": 0.07739883401049157,
+    "confusion_matrix": [
+      [
+        178,
+        19
+      ],
+      [
+        9,
+        34
+      ]
+    ],
+    "classification_report": {
+      "Not At-Risk": {
+        "precision": 0.9518716577540107,
+        "recall": 0.9035532994923858,
+        "f1-score": 0.9270833333333334,
+        "support": 197.0
+      },
+      "At-Risk": {
+        "precision": 0.6415094339622641,
+        "recall": 0.7906976744186046,
+        "f1-score": 0.7083333333333334,
+        "support": 43.0
+      },
+      "accuracy": 0.8833333333333333,
+      "macro avg": {
+        "precision": 0.7966905458581375,
+        "recall": 0.8471254869554952,
+        "f1-score": 0.8177083333333334,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.8962650926579895,
+        "recall": 0.8833333333333333,
+        "f1-score": 0.8878906250000002,
+        "support": 240.0
+      }
+    }
+  }
+}

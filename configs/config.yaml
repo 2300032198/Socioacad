@@ -1,0 +1,69 @@
+project:
+  name: "SocioAcad-Net"
+  version: "1.0.0"
+  random_seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  synthetic_data_dir: "data/synthetic"
+  processed_data_dir: "data/processed"
+  models_dir: "models"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  metrics_dir: "reports/metrics"
+
+dataset:
+  num_students: 1200
+  num_weeks: 12
+  academic_modules: ["AAA", "BBB", "CCC", "DDD"]
+  dropout_risk_rate: 0.32
+
+spsvi:
+  weights:
+    w1_sentiment_deficit: 0.30
+    w2_sentiment_volatility: 0.25
+    w3_late_night_ratio: 0.25
+    w4_response_latency: 0.20
+  late_night_start_hour: 23
+  late_night_end_hour: 5
+
+clustering:
+  features:
+    - "posting_frequency"
+    - "late_night_ratio"
+    - "sentiment_volatility"
+    - "engagement_diversity"
+    - "avg_response_latency_hrs"
+    - "degree_centrality"
+    - "spsvi_score"
+  n_clusters: 4
+  persona_names:
+    0: "Consistent Engager"
+    1: "Crammer"
+    2: "Night Owl"
+    3: "Low Digital Footprint"
+
+tea_model:
+  seq_len: 12
+  input_dim: 6  # weekly features: [vle_clicks, assessment_score, forum_posts, late_night_clicks, spsvi_weekly, peer_replies]
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.2
+  learning_rate: 0.001
+  batch_size: 32
+  num_epochs: 35
+  auxiliary_weight: 1.0
+
+ensemble:
+  cv_folds: 5
+  base_learners:
+    - "random_forest"
+    - "xgboost"
+    - "svm"
+    - "mlp"
+  meta_learner: "logistic_regression"
+
+explainability:
+  shap_sample_size: 200
+  risk_threshold_high: 0.70
+  risk_threshold_medium: 0.45

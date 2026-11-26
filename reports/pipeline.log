@@ -1,0 +1,343 @@
+[2026-09-05 11:44:33,676] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-09-05 11:44:33,912] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-09-05 11:44:33,952] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-09-05 11:44:33,962] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-09-05 11:44:33,985] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-09-05 11:44:36,194] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-09-05 11:44:36,507] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-09-05 11:44:36,767] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-09-05 11:44:36,773] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-09-05 11:44:36,799] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-09-05 11:44:36,817] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-09-05 11:44:36,821] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-09-05 11:44:36,828] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-09-05 11:44:36,832] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-09-05 11:45:14,274] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-09-05 11:45:14,447] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-09-05 11:45:14,482] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-09-05 11:45:14,485] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-09-05 11:45:14,491] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-09-05 11:45:16,472] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-09-05 11:45:16,789] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-09-05 11:45:17,049] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-09-05 11:45:17,053] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-09-05 11:45:17,080] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-09-05 11:45:17,086] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-09-05 11:45:17,095] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-09-05 11:45:17,101] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-09-05 11:45:17,101] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-09-05 11:45:36,467] [INFO] [run_pipeline.py:24] - ======================================================================
+[2026-09-05 11:45:36,467] [INFO] [run_pipeline.py:25] -        STARTING SOCIOACAD-NET END-TO-END PIPELINE       
+[2026-09-05 11:45:36,467] [INFO] [run_pipeline.py:26] - ======================================================================
+[2026-09-05 11:45:36,494] [INFO] [run_pipeline.py:35] - 
+--- STEP 1 & 2: DATASET ACQUISITION & ETL CONSOLIDATION ---
+[2026-09-05 11:45:36,494] [INFO] [etl.py:32] - Starting multimodal ETL pipeline...
+[2026-09-05 11:45:37,118] [INFO] [etl.py:40] - Loaded 1200 student records from OULAD.
+[2026-09-05 11:45:41,530] [INFO] [etl.py:52] - Loaded 70641 social posts and peer graph with 3600 edges.
+[2026-09-05 11:45:44,623] [INFO] [etl.py:76] - Master feature table saved to data\processed\master_student_features.csv with shape (1200, 36).
+[2026-09-05 11:45:48,339] [INFO] [etl.py:122] - Weekly sequence dataset saved to data\processed\weekly_student_sequences.csv with 14400 total time-steps.
+[2026-09-05 11:45:48,342] [INFO] [run_pipeline.py:50] - 
+--- STEP 4: DIGITAL BEHAVIOUR PERSONA CLUSTERING (DBPC) ---
+[2026-09-05 11:45:48,342] [INFO] [dbpc.py:52] - Fitting DBPC on 1200 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-09-05 11:46:13,218] [INFO] [run_pipeline.py:24] - ======================================================================
+[2026-09-05 11:46:13,218] [INFO] [run_pipeline.py:25] -        STARTING SOCIOACAD-NET END-TO-END PIPELINE       
+[2026-09-05 11:46:13,218] [INFO] [run_pipeline.py:26] - ======================================================================
+[2026-09-05 11:46:13,224] [INFO] [run_pipeline.py:35] - 
+--- STEP 1 & 2: DATASET ACQUISITION & ETL CONSOLIDATION ---
+[2026-09-05 11:46:13,224] [INFO] [etl.py:32] - Starting multimodal ETL pipeline...
+[2026-09-05 11:46:13,246] [INFO] [etl.py:40] - Loaded 1200 student records from OULAD.
+[2026-09-05 11:46:13,333] [INFO] [etl.py:52] - Loaded 70641 social posts and peer graph with 3600 edges.
+[2026-09-05 11:46:16,514] [INFO] [etl.py:77] - Master feature table saved to data\processed\master_student_features.csv with shape (1200, 37).
+[2026-09-05 11:46:20,060] [INFO] [etl.py:123] - Weekly sequence dataset saved to data\processed\weekly_student_sequences.csv with 14400 total time-steps.
+[2026-09-05 11:46:20,072] [INFO] [run_pipeline.py:50] - 
+--- STEP 4: DIGITAL BEHAVIOUR PERSONA CLUSTERING (DBPC) ---
+[2026-09-05 11:46:20,072] [INFO] [dbpc.py:52] - Fitting DBPC on 1200 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-09-05 11:46:20,312] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.2186 | Davies-Bouldin: 1.3786
+[2026-09-05 11:46:20,406] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.1399 | Davies-Bouldin: 1.7058
+[2026-09-05 11:46:20,430] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-09-05 11:46:20,434] [INFO] [dbpc.py:117] - Assigned Personas: {2: 'Night Owl', 0: 'Low Digital Footprint', 1: 'Consistent Engager', 3: 'Crammer'}
+[2026-09-05 11:46:20,445] [INFO] [dbpc.py:188] - Saved DBPC model artifact to models\clustering\dbpc_model.joblib
+[2026-09-05 11:46:20,465] [INFO] [run_pipeline.py:65] - Persona breakdown:
+persona
+Low Digital Footprint    465
+Crammer                  380
+Consistent Engager       186
+Night Owl                169
+Name: count, dtype: int64
+[2026-09-05 11:46:20,465] [INFO] [run_pipeline.py:70] - 
+--- STEP 5: TEMPORAL ENGAGEMENT ATTENTION (TEA GRU) ---
+[2026-09-05 11:46:26,422] [INFO] [trainer.py:34] - Training TEA-GRU model on device: cpu | Samples: 1200 | Shape: (1200, 12, 6)
+[2026-09-05 11:46:30,485] [INFO] [trainer.py:105] - Epoch 05/35 | Train Loss: 0.2610 | Val AUC-ROC: 0.9372 (Best: 0.9372)
+[2026-09-05 11:46:32,372] [INFO] [trainer.py:105] - Epoch 10/35 | Train Loss: 0.2478 | Val AUC-ROC: 0.9372 (Best: 0.9385)
+[2026-09-05 11:46:34,246] [INFO] [trainer.py:105] - Epoch 15/35 | Train Loss: 0.2360 | Val AUC-ROC: 0.9368 (Best: 0.9412)
+[2026-09-05 11:46:35,841] [INFO] [trainer.py:105] - Epoch 20/35 | Train Loss: 0.2324 | Val AUC-ROC: 0.9364 (Best: 0.9412)
+[2026-09-05 11:46:37,495] [INFO] [trainer.py:105] - Epoch 25/35 | Train Loss: 0.2148 | Val AUC-ROC: 0.9348 (Best: 0.9412)
+[2026-09-05 11:46:39,043] [INFO] [trainer.py:105] - Epoch 30/35 | Train Loss: 0.2088 | Val AUC-ROC: 0.9330 (Best: 0.9412)
+[2026-09-05 11:46:40,744] [INFO] [trainer.py:105] - Epoch 35/35 | Train Loss: 0.2058 | Val AUC-ROC: 0.9304 (Best: 0.9412)
+[2026-09-05 11:46:40,862] [INFO] [trainer.py:126] - Saved 1200 student TEA embeddings (64-D) to models\tea\tea_student_embeddings.csv
+[2026-09-05 11:46:40,892] [INFO] [run_pipeline.py:138] - 
+--- STEP 6: CLUSTER-CONDITIONED STACKING ENSEMBLE (CCSE) ---
+[2026-09-05 11:46:45,690] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-09-05 11:46:45,919] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-09-05 11:46:46,310] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-09-05 11:46:46,417] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-09-05 11:46:46,754] [INFO] [base_learners.py:86] - Saved base learners to models/ensemble/base_learners.joblib
+[2026-09-05 11:46:46,754] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 960 samples across 4 clusters.
+[2026-09-05 11:46:46,766] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=379)
+[2026-09-05 11:46:46,770] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=149)
+[2026-09-05 11:46:46,775] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=132)
+[2026-09-05 11:46:46,778] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=300)
+[2026-09-05 11:46:46,781] [INFO] [ccse_meta.py:93] - Saved CCSE meta-learners to models/ensemble/ccse_model.joblib
+[2026-09-05 11:46:47,134] [INFO] [run_pipeline.py:159] - 
+--- STEP 7: BASELINES & ABLATION STUDY ---
+[2026-09-05 11:46:47,134] [INFO] [baselines.py:75] - Executing comprehensive benchmark and ablation study...
+[2026-09-05 11:46:48,997] [INFO] [baselines.py:190] - Saved ablation study table to reports/metrics/ablation_study.csv
+[2026-09-05 11:46:48,999] [INFO] [run_pipeline.py:181] - 
+--- ABLATION STUDY RESULTS ---
+[2026-09-05 11:46:49,006] [INFO] [run_pipeline.py:182] - 
+              Model_Architecture  Accuracy  Macro_F1  AtRisk_F1  Precision  Recall  AUC_ROC  AUC_PR  Avg_Lead_Time_Weeks  Early_Detection_Rate
+0          1_Logistic_Regression    0.8833    0.7941     0.6585     0.8064  0.7835   0.9407  0.8050                 3.60                 0.628
+1                2_Decision_Tree    0.8542    0.7348     0.5570     0.7541  0.7203   0.8036  0.5408                 3.70                 0.512
+2      3_Standalone_RandomForest    0.8875    0.7995     0.6667     0.8157  0.7860   0.9444  0.8190                 2.95                 0.628
+3           4_Standalone_XGBoost    0.8958    0.8106     0.6835     0.8358  0.7911   0.9384  0.8002                 3.07                 0.628
+4       5_Plain_LSTM_NoAttention    0.8875    0.7598     0.5846     0.8768  0.7133   0.9432  0.8136                 0.33                 0.442
+5           6_TEA_Only_Auxiliary    0.8833    0.8052     0.6818     0.8000  0.8108   0.9464  0.8177                 3.42                 0.698
+6  7_Standard_Stacking_NoPersona    0.9083    0.8160     0.6857     0.8998  0.7715   0.9466  0.8179                 2.98                 0.558
+7           8_Full_SocioAcad_Net    0.8833    0.7941     0.6585     0.8064  0.7835   0.9444  0.8164                 2.88                 0.628
+[2026-09-05 11:46:49,007] [INFO] [run_pipeline.py:187] - 
+--- STEP 8: SHAP EXPLAINABILITY & ALERTING LAYER ---
+[2026-09-05 11:46:49,007] [INFO] [shap_explainer.py:24] - Initializing SHAP explainer with 100 background samples...
+[2026-09-05 11:47:20,937] [INFO] [run_pipeline.py:24] - ======================================================================
+[2026-09-05 11:47:20,951] [INFO] [run_pipeline.py:25] -        STARTING SOCIOACAD-NET END-TO-END PIPELINE       
+[2026-09-05 11:47:20,951] [INFO] [run_pipeline.py:26] - ======================================================================
+[2026-09-05 11:47:20,954] [INFO] [run_pipeline.py:35] - 
+--- STEP 1 & 2: DATASET ACQUISITION & ETL CONSOLIDATION ---
+[2026-09-05 11:47:20,954] [INFO] [etl.py:32] - Starting multimodal ETL pipeline...
+[2026-09-05 11:47:20,968] [INFO] [etl.py:40] - Loaded 1200 student records from OULAD.
+[2026-09-05 11:47:21,051] [INFO] [etl.py:52] - Loaded 70641 social posts and peer graph with 3600 edges.
+[2026-09-05 11:47:24,265] [INFO] [etl.py:77] - Master feature table saved to data\processed\master_student_features.csv with shape (1200, 37).
+[2026-09-05 11:47:29,478] [INFO] [etl.py:123] - Weekly sequence dataset saved to data\processed\weekly_student_sequences.csv with 14400 total time-steps.
+[2026-09-05 11:47:29,488] [INFO] [run_pipeline.py:50] - 
+--- STEP 4: DIGITAL BEHAVIOUR PERSONA CLUSTERING (DBPC) ---
+[2026-09-05 11:47:29,488] [INFO] [dbpc.py:52] - Fitting DBPC on 1200 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-09-05 11:47:29,705] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.2186 | Davies-Bouldin: 1.3786
+[2026-09-05 11:47:29,805] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.1399 | Davies-Bouldin: 1.7058
+[2026-09-05 11:47:29,832] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-09-05 11:47:29,839] [INFO] [dbpc.py:117] - Assigned Personas: {2: 'Night Owl', 0: 'Low Digital Footprint', 1: 'Consistent Engager', 3: 'Crammer'}
+[2026-09-05 11:47:29,851] [INFO] [dbpc.py:188] - Saved DBPC model artifact to models\clustering\dbpc_model.joblib
+[2026-09-05 11:47:29,888] [INFO] [run_pipeline.py:65] - Persona breakdown:
+persona
+Low Digital Footprint    465
+Crammer                  380
+Consistent Engager       186
+Night Owl                169
+Name: count, dtype: int64
+[2026-09-05 11:47:29,888] [INFO] [run_pipeline.py:70] - 
+--- STEP 5: TEMPORAL ENGAGEMENT ATTENTION (TEA GRU) ---
+[2026-09-05 11:47:35,971] [INFO] [trainer.py:34] - Training TEA-GRU model on device: cpu | Samples: 1200 | Shape: (1200, 12, 6)
+[2026-09-05 11:47:39,224] [INFO] [trainer.py:105] - Epoch 05/35 | Train Loss: 0.2587 | Val AUC-ROC: 0.9346 (Best: 0.9353)
+[2026-09-05 11:47:41,209] [INFO] [trainer.py:105] - Epoch 10/35 | Train Loss: 0.2452 | Val AUC-ROC: 0.9365 (Best: 0.9380)
+[2026-09-05 11:47:42,756] [INFO] [trainer.py:105] - Epoch 15/35 | Train Loss: 0.2319 | Val AUC-ROC: 0.9341 (Best: 0.9385)
+[2026-09-05 11:47:44,493] [INFO] [trainer.py:105] - Epoch 20/35 | Train Loss: 0.2271 | Val AUC-ROC: 0.9356 (Best: 0.9385)
+[2026-09-05 11:47:46,413] [INFO] [trainer.py:105] - Epoch 25/35 | Train Loss: 0.2159 | Val AUC-ROC: 0.9322 (Best: 0.9385)
+[2026-09-05 11:47:48,227] [INFO] [trainer.py:105] - Epoch 30/35 | Train Loss: 0.2114 | Val AUC-ROC: 0.9263 (Best: 0.9385)
+[2026-09-05 11:47:50,243] [INFO] [trainer.py:105] - Epoch 35/35 | Train Loss: 0.2123 | Val AUC-ROC: 0.9290 (Best: 0.9385)
+[2026-09-05 11:47:50,446] [INFO] [trainer.py:126] - Saved 1200 student TEA embeddings (64-D) to models\tea\tea_student_embeddings.csv
+[2026-09-05 11:47:50,490] [INFO] [run_pipeline.py:138] - 
+--- STEP 6: CLUSTER-CONDITIONED STACKING ENSEMBLE (CCSE) ---
+[2026-09-05 11:47:56,380] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-09-05 11:47:56,778] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-09-05 11:47:57,283] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-09-05 11:47:57,403] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-09-05 11:47:57,718] [INFO] [base_learners.py:86] - Saved base learners to models/ensemble/base_learners.joblib
+[2026-09-05 11:47:57,720] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 960 samples across 4 clusters.
+[2026-09-05 11:47:57,742] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=379)
+[2026-09-05 11:47:57,750] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=149)
+[2026-09-05 11:47:57,759] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=132)
+[2026-09-05 11:47:57,767] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=300)
+[2026-09-05 11:47:57,771] [INFO] [ccse_meta.py:93] - Saved CCSE meta-learners to models/ensemble/ccse_model.joblib
+[2026-09-05 11:47:58,302] [INFO] [run_pipeline.py:159] - 
+--- STEP 7: BASELINES & ABLATION STUDY ---
+[2026-09-05 11:47:58,303] [INFO] [baselines.py:75] - Executing comprehensive benchmark and ablation study...
+[2026-09-05 11:48:00,152] [INFO] [baselines.py:190] - Saved ablation study table to reports/metrics/ablation_study.csv
+[2026-09-05 11:48:00,153] [INFO] [run_pipeline.py:181] - 
+--- ABLATION STUDY RESULTS ---
+[2026-09-05 11:48:00,163] [INFO] [run_pipeline.py:182] - 
+              Model_Architecture  Accuracy  Macro_F1  AtRisk_F1  Precision  Recall  AUC_ROC  AUC_PR  Avg_Lead_Time_Weeks  Early_Detection_Rate
+0          1_Logistic_Regression    0.8833    0.7941     0.6585     0.8064  0.7835   0.9407  0.8050                 3.60                 0.628
+1                2_Decision_Tree    0.8542    0.7348     0.5570     0.7541  0.7203   0.8036  0.5408                 3.70                 0.512
+2      3_Standalone_RandomForest    0.8875    0.7995     0.6667     0.8157  0.7860   0.9444  0.8190                 2.95                 0.628
+3           4_Standalone_XGBoost    0.8958    0.8106     0.6835     0.8358  0.7911   0.9384  0.8002                 3.07                 0.628
+4       5_Plain_LSTM_NoAttention    0.8458    0.5795     0.2449     0.9209  0.5698   0.9427  0.8129                 0.00                 0.140
+5           6_TEA_Only_Auxiliary    0.9042    0.8292     0.7160     0.8469  0.8144   0.9453  0.8190                 2.56                 0.674
+6  7_Standard_Stacking_NoPersona    0.8958    0.7832     0.6269     0.8866  0.7366   0.9435  0.8174                 3.02                 0.488
+7           8_Full_SocioAcad_Net    0.8958    0.8106     0.6835     0.8358  0.7911   0.9352  0.8047                 2.70                 0.628
+[2026-09-05 11:48:00,163] [INFO] [run_pipeline.py:187] - 
+--- STEP 8: SHAP EXPLAINABILITY & ALERTING LAYER ---
+[2026-09-05 11:48:00,163] [INFO] [shap_explainer.py:24] - Initializing SHAP explainer with 100 background samples...
+[2026-09-05 11:48:00,182] [INFO] [run_pipeline.py:208] - Sample Student Alert:
+Student #100366 classified as persona 'Night Owl' has been assigned a risk probability of 86.1% (CRITICAL / HIGH RISK). Key risk triggers: tea_emb_44 (value: -1.75); tea_emb_43 (value: -1.69); tea_emb_36 (value: -1.93). Recommended Action: Immediate advisor outreach required within 48 hours. Strategy: Discuss sleep hygiene and circadian disruption impact on academic focus; offer flexible afternoon office hours.
+[2026-09-05 11:48:00,182] [INFO] [run_pipeline.py:210] - ======================================================================
+[2026-09-05 11:48:00,182] [INFO] [run_pipeline.py:211] -       SOCIOACAD-NET PIPELINE COMPLETED SUCCESSFULLY!    
+[2026-09-05 11:48:00,182] [INFO] [run_pipeline.py:212] - ======================================================================
+[2026-11-26 13:02:32,361] [INFO] [advanced_trainer.py:184] - ======================================================================
+[2026-11-26 13:02:32,362] [INFO] [advanced_trainer.py:185] -    SOCIOACAD-NET PHASE 3 ADVANCED ML & DL TRAINING PIPELINE           
+[2026-11-26 13:02:32,362] [INFO] [advanced_trainer.py:186] - ======================================================================
+[2026-11-26 13:02:32,824] [INFO] [advanced_trainer.py:216] - Dev set: 960 | Untouched Holdout Test: 240 | pos_weight=4.58
+[2026-11-26 13:02:56,294] [INFO] [advanced_trainer.py:184] - ======================================================================
+[2026-11-26 13:02:56,294] [INFO] [advanced_trainer.py:185] -    SOCIOACAD-NET PHASE 3 ADVANCED ML & DL TRAINING PIPELINE           
+[2026-11-26 13:02:56,294] [INFO] [advanced_trainer.py:186] - ======================================================================
+[2026-11-26 13:02:56,754] [INFO] [advanced_trainer.py:216] - Dev set: 960 | Untouched Holdout Test: 240 | pos_weight=4.58
+[2026-11-26 13:02:58,457] [INFO] [advanced_trainer.py:239] - Feature pipeline fitted on dev set: 57 features.
+[2026-11-26 13:02:58,622] [INFO] [advanced_trainer.py:261] - Running Optuna tuning (12 trials/model) on 5-fold CV...
+[2026-11-26 13:03:15,795] [INFO] [advanced_trainer.py:266] - Optuna best XGBoost: CV objective=0.7090
+[2026-11-26 13:03:38,941] [INFO] [advanced_trainer.py:266] - Optuna best LightGBM: CV objective=0.7174
+[2026-11-26 13:03:57,138] [INFO] [advanced_trainer.py:266] - Optuna best CatBoost: CV objective=0.7232
+[2026-11-26 13:04:16,072] [INFO] [advanced_trainer.py:266] - Optuna best Random_Forest: CV objective=0.7166
+[2026-11-26 13:11:51,044] [INFO] [advanced_trainer.py:184] - ======================================================================
+[2026-11-26 13:11:51,044] [INFO] [advanced_trainer.py:185] -    SOCIOACAD-NET PHASE 3 ADVANCED ML & DL TRAINING PIPELINE           
+[2026-11-26 13:11:51,044] [INFO] [advanced_trainer.py:186] - ======================================================================
+[2026-11-26 13:11:51,537] [INFO] [advanced_trainer.py:216] - Dev set: 960 | Untouched Holdout Test: 240 | pos_weight=4.58
+[2026-11-26 13:11:53,208] [INFO] [advanced_trainer.py:239] - Feature pipeline fitted on dev set: 57 features.
+[2026-11-26 13:11:53,374] [INFO] [advanced_trainer.py:261] - Running Optuna tuning (12 trials/model) on 5-fold CV...
+[2026-11-26 13:12:00,118] [INFO] [advanced_trainer.py:266] - Optuna best XGBoost: CV objective=0.7090
+[2026-11-26 13:12:23,333] [INFO] [advanced_trainer.py:266] - Optuna best LightGBM: CV objective=0.7174
+[2026-11-26 13:12:40,357] [INFO] [advanced_trainer.py:266] - Optuna best CatBoost: CV objective=0.7232
+[2026-11-26 13:12:59,220] [INFO] [advanced_trainer.py:266] - Optuna best Random_Forest: CV objective=0.7166
+[2026-11-26 13:13:19,876] [INFO] [advanced_trainer.py:405] - Training DL_Tabular_MLP (5-fold CV)...
+[2026-11-26 13:13:21,899] [INFO] [advanced_trainer.py:439] - Training DL_TabNet (5-fold CV)...
+[2026-11-26 13:13:28,417] [INFO] [advanced_trainer.py:487] - Training DL_TEA_GRU_v2_Bidirectional (5-fold CV)...
+[2026-11-26 13:13:40,020] [INFO] [advanced_trainer.py:487] - Training DL_Attention_LSTM (5-fold CV)...
+[2026-11-26 13:13:54,572] [INFO] [advanced_trainer.py:487] - Training DL_Temporal_Transformer (5-fold CV)...
+[2026-11-26 13:13:59,470] [INFO] [advanced_trainer.py:561] - Optimal OOF calibrated threshold tau* = 0.22 (OOF At-Risk F1 = 0.7067)
+[2026-11-26 13:13:59,519] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:14:00,241] [INFO] [advanced_trainer.py:630] - Saved production bundle (CatBoost_Tuned @ tau=0.27) to models/releases/v1.1.0
+[2026-11-26 13:14:22,854] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:14:22,891] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:14:22,896] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:14:22,898] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:14:22,901] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:14:23,354] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:14:23,462] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:14:23,479] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:14:23,481] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:14:23,487] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:14:23,489] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:14:23,490] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:14:23,491] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:14:23,492] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:14:24,318] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:20:17,898] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:20:17,944] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:20:17,949] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:20:17,950] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:20:17,952] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:20:18,380] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:20:18,479] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:20:18,495] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:20:18,497] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:20:18,503] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:20:18,505] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:20:18,506] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:20:18,507] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:20:18,507] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:20:20,117] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:20:20,297] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:20:50,281] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:20:50,319] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:20:50,323] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:20:50,324] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:20:50,325] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:20:50,752] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:20:50,862] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:20:50,879] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:20:50,881] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:20:50,887] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:20:50,889] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:20:50,890] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:20:50,891] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:20:50,891] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:20:51,826] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:20:51,994] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:23:31,563] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:23:31,602] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:23:31,607] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:23:31,607] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:23:31,609] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:23:32,042] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:23:32,146] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:23:32,163] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:23:32,165] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:23:32,171] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:23:32,173] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:23:32,174] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:23:32,174] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:23:32,175] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:23:33,072] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:23:33,268] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:24:04,093] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:24:04,128] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:24:04,133] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:24:04,133] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:24:04,135] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:24:04,567] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:24:04,679] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:24:04,696] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:24:04,698] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:24:04,704] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:24:04,706] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:24:04,706] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:24:04,707] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:24:04,708] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:24:05,528] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:24:05,699] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:25:28,210] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:25:40,480] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:25:40,518] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:25:40,523] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:25:40,524] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:25:40,525] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:25:40,962] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:25:41,110] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:25:41,127] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:25:41,129] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:25:41,135] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:25:41,137] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:25:41,137] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:25:41,138] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:25:41,139] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:25:41,983] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:25:42,155] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:33:37,108] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:37:57,185] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:37:57,222] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:37:57,226] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:37:57,227] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:37:57,229] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:37:57,690] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:37:57,795] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:37:57,813] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:37:57,815] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:37:57,821] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:37:57,823] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:37:57,823] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:37:57,824] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:37:57,825] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:37:58,616] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:37:58,790] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:47:07,871] [INFO] [dbpc.py:52] - Fitting DBPC on 100 samples with features: ['posting_frequency', 'late_night_ratio', 'sentiment_volatility', 'engagement_diversity', 'avg_response_latency_hrs', 'degree_centrality', 'spsvi_score']
+[2026-11-26 13:47:07,906] [INFO] [dbpc.py:92] - Algorithm: KMeans | Silhouette: 0.1371 | Davies-Bouldin: 1.8189
+[2026-11-26 13:47:07,911] [INFO] [dbpc.py:92] - Algorithm: GMM | Silhouette: 0.0622 | Davies-Bouldin: 2.6090
+[2026-11-26 13:47:07,911] [INFO] [dbpc.py:92] - Algorithm: DBSCAN | Silhouette: -1.0000 | Davies-Bouldin: 999.0000
+[2026-11-26 13:47:07,913] [INFO] [dbpc.py:117] - Assigned Personas: {1: 'Night Owl', 2: 'Low Digital Footprint', 3: 'Consistent Engager', 0: 'Crammer'}
+[2026-11-26 13:47:08,349] [INFO] [base_learners.py:66] - Fitting final full base learner: RF
+[2026-11-26 13:47:08,460] [INFO] [base_learners.py:66] - Fitting final full base learner: XGB
+[2026-11-26 13:47:08,477] [INFO] [base_learners.py:66] - Fitting final full base learner: SVM
+[2026-11-26 13:47:08,479] [INFO] [base_learners.py:66] - Fitting final full base learner: MLP
+[2026-11-26 13:47:08,485] [INFO] [ccse_meta.py:39] - Fitting CCSE Meta-Learner on 120 samples across 4 clusters.
+[2026-11-26 13:47:08,487] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 0 (n=27)
+[2026-11-26 13:47:08,488] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 1 (n=36)
+[2026-11-26 13:47:08,488] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 2 (n=28)
+[2026-11-26 13:47:08,489] [INFO] [ccse_meta.py:58] - Fitted specialized Meta-Learner for Cluster 3 (n=29)
+[2026-11-26 13:47:09,228] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
+[2026-11-26 13:47:09,446] [INFO] [shap_explainer.py:30] - Initializing SHAP explainer with 100 background samples...
