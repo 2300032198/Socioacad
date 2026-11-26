@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Track A 5-Fold StratifiedGroupKFold OOF Model Comparison Across Horizons (OULAD Tier-1)}
+\label{tab:track_a_ablation}
+\begin{tabular}{llrrrrrrr}
+\toprule
+horizon & model & roc\_auc & pr\_auc & f1 & balanced\_accuracy & brier & ece & n\_oof \\
+\midrule
+T28 & Logistic Regression & 0.7657 & 0.7393 & 0.6238 & 0.6889 & 0.1925 & 0.0100 & 22030 \\
+T28 & LightGBM & 0.7775 & 0.7560 & 0.6499 & 0.7041 & 0.1876 & 0.0126 & 22030 \\
+T28 & XGBoost & 0.7803 & 0.7590 & 0.6498 & 0.7048 & 0.1864 & 0.0098 & 22030 \\
+T28 & CatBoost & 0.7816 & 0.7585 & 0.6461 & 0.7037 & 0.1861 & 0.0098 & 22030 \\
+T56 & Logistic Regression & 0.8201 & 0.7943 & 0.6749 & 0.7351 & 0.1663 & 0.0081 & 21217 \\
+T56 & LightGBM & 0.8282 & 0.8090 & 0.6929 & 0.7459 & 0.1617 & 0.0129 & 21217 \\
+T56 & XGBoost & 0.8306 & 0.8109 & 0.6940 & 0.7474 & 0.1606 & 0.0099 & 21217 \\
+T56 & CatBoost & 0.8316 & 0.8110 & 0.6933 & 0.7467 & 0.1604 & 0.0053 & 21217 \\
+T84 & Logistic Regression & 0.8435 & 0.8144 & 0.6890 & 0.7495 & 0.1528 & 0.0079 & 20579 \\
+T84 & LightGBM & 0.8524 & 0.8286 & 0.7080 & 0.7630 & 0.1476 & 0.0158 & 20579 \\
+T84 & XGBoost & 0.8549 & 0.8307 & 0.7073 & 0.7626 & 0.1463 & 0.0091 & 20579 \\
+T84 & CatBoost & 0.8557 & 0.8312 & 0.7080 & 0.7635 & 0.1459 & 0.0078 & 20579 \\
+\bottomrule
+\end{tabular}
+\end{table}

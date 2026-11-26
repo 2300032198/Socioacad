@@ -7,3 +7,47 @@ __pycache__/
 data/socioacad_support.db
 catboost_info/
 reports/pipeline.log
+data/archive/legacy_v1/
+data/oulad_canonical/
+data/processed/oulad_canonical/
+
+# Model binaries — frozen releases (metadata only committed)
+*.joblib
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.keras
+*.ckpt
+*.safetensors
+
+# Data binaries
+*.parquet
+*.arrow
+*.feather
+
+# Large dataset archives
+data/raw/
+SOCIOACAD_NET_COMPLETE_SOURCE.zip
+SocioAcad-Net-Source.zip
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Environment files (secrets)
+.env
+.env.*
+*.env

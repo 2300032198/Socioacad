@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Multi-Horizon CatBoost Holdout Performance (Track A 95\% Student-Clustered CI \& Track B Disjoint)}
+\label{tab:multi_horizon_summary}
+\begin{tabular}{llrrrrrrr}
+\toprule
+horizon & best\_model & track\_a\_roc\_auc & track\_a\_roc\_auc\_ci\_low & track\_a\_roc\_auc\_ci\_high & track\_a\_pr\_auc & track\_a\_brier & track\_b\_2014J\_disjoint\_auc & track\_b\_2014J\_disjoint\_ccc\_auc \\
+\midrule
+T28 & catboost & 0.7879 & 0.7759 & 0.8003 & 0.7646 & 0.1824 & 0.7318 & 0.7878 \\
+T56 & catboost & 0.8293 & 0.8180 & 0.8393 & 0.8006 & 0.1616 & 0.7992 & 0.8223 \\
+T84 & catboost & 0.8540 & 0.8429 & 0.8633 & 0.8227 & 0.1464 & 0.8124 & 0.8395 \\
+\bottomrule
+\end{tabular}
+\end{table}

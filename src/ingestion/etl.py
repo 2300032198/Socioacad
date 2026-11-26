@@ -72,9 +72,9 @@ def run_etl_pipeline(
     # 5. Compute SPSVI
     master_df = compute_spsvi_dataframe(master_df)
     
-    # Drop latent_risk before saving — this is an internal synthetic diagnostic column
-    # and must NEVER appear in any downstream feature set or dashboard view.
-    cols_to_drop = [c for c in ["latent_risk"] if c in master_df.columns]
+    # Drop legacy risk columns before saving — internal synthetic diagnostic fields
+    # must NEVER appear in any downstream feature set or dashboard view.
+    cols_to_drop = [c for c in ["latent_risk", "socioacad_risk_prob"] if c in master_df.columns]
     master_export = master_df.drop(columns=cols_to_drop)
     master_path = Path(processed_dir) / "master_student_features.csv"
     master_export.to_csv(master_path, index=False)

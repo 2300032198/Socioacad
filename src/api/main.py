@@ -1,19 +1,31 @@
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from src.api.auth import (
+    AuthenticatedUser,
+    authenticate_credentials,
+    create_access_token,
+    get_current_user,
+    require_roles,
+)
 from src.api.schemas import (
     AlertStatusUpdateRequest,
     BatchPredictionRequest,
     InterventionCreateRequest,
     InterventionUpdateRequest,
+    LoginRequest,
     NotificationPreferenceRequest,
     PredictionResponse,
     StudentFeaturePayload,
+    TokenResponse,
 )
 from src.explain.alerting import generate_student_alert_summary
 from src.explain.database import SupportDatabase
@@ -34,6 +46,38 @@ app = FastAPI(
     version="1.1.0",
     description="Leakage-free student risk prediction, model evaluation metrics, and SHAP explainability service.",
 )
+
+_cors_raw = os.environ.get("SOCIOACAD_CORS_ORIGINS", "http://localhost:8501,http://127.0.0.1:8501")
+_cors_origins = [o.strip() for o in _cors_raw.split(",") if o.strip() and o.strip() != "*"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "PUT"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+
+@app.middleware("http")
+async def security_and_size_limit_middleware(request: Request, call_next):
+    max_bytes = int(os.environ.get("SOCIOACAD_MAX_REQUEST_BYTES", "1048576"))
+    cl = request.headers.get("content-length")
+    if cl is not None:
+        try:
+            if int(cl) > max_bytes:
+                return JSONResponse(status_code=413, content={"detail": "Request payload exceeds maximum allowed size."})
+        except ValueError:
+            return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header."})
+    body = await request.body()
+    if len(body) > max_bytes:
+        return JSONResponse(status_code=413, content={"detail": "Request payload exceeds maximum allowed size."})
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 _BUNDLE_CACHE: Optional[Dict[str, Any]] = None
 _SHAP_CACHE: Optional[SocioAcadSHAPExplainer] = None
@@ -121,8 +165,24 @@ def health():
         return {"status": "degraded", "detail": exc.detail}
 
 
+@app.post("/auth/token", response_model=TokenResponse)
+def login_for_access_token(payload: LoginRequest):
+    user = authenticate_credentials(payload.username, payload.password)
+    ttl = int(os.environ.get("SOCIOACAD_TOKEN_TTL_SECONDS", "3600"))
+    token = create_access_token(user.username, user.role, expires_seconds=ttl)
+    return TokenResponse(access_token=token, role=user.role, expires_in_seconds=ttl)
+
+
+@app.get("/auth/me")
+def get_authenticated_profile(user: AuthenticatedUser = Depends(get_current_user)):
+    return {"username": user.username, "role": user.role}
+
+
 @app.post("/predict", response_model=PredictionResponse)
-def predict_single(payload: StudentFeaturePayload):
+def predict_single(
+    payload: StudentFeaturePayload,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     bundle = _get_bundle()
     df, weekly_df, posts_df = _extract_payload_tables([payload])
     X_trans, probs, _ = _score_dataframe(df, bundle, weekly_df=weekly_df, posts_df=posts_df)
@@ -149,7 +209,10 @@ def predict_single(payload: StudentFeaturePayload):
 
 
 @app.post("/predict/batch")
-def predict_batch(request: BatchPredictionRequest):
+def predict_batch(
+    request: BatchPredictionRequest,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     bundle = _get_bundle()
     df, weekly_df, posts_df = _extract_payload_tables(request.students)
     _, probs, _ = _score_dataframe(df, bundle, weekly_df=weekly_df, posts_df=posts_df)
@@ -172,7 +235,10 @@ def predict_batch(request: BatchPredictionRequest):
 
 
 @app.post("/explain/predict")
-def explain_prediction(payload: StudentFeaturePayload):
+def explain_prediction(
+    payload: StudentFeaturePayload,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     bundle = _get_bundle()
     df, weekly_df, posts_df = _extract_payload_tables([payload])
     X_trans, probs, _ = _score_dataframe(df, bundle, weekly_df=weekly_df, posts_df=posts_df)
@@ -189,7 +255,9 @@ def explain_prediction(payload: StudentFeaturePayload):
 
 
 @app.get("/models/metrics")
-def get_model_metrics():
+def get_model_metrics(
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff", "researcher")),
+):
     reports_path = Path("reports/metrics/classification_reports.json")
     if not reports_path.exists():
         raise HTTPException(status_code=404, detail="Classification reports not found. Run training pipeline first.")
@@ -198,7 +266,9 @@ def get_model_metrics():
 
 
 @app.get("/models/comparison")
-def get_model_comparison():
+def get_model_comparison(
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff", "researcher")),
+):
     comp_path = Path("reports/metrics/model_comparison.csv")
     if not comp_path.exists():
         raise HTTPException(status_code=404, detail="Model comparison table not found.")
@@ -207,7 +277,9 @@ def get_model_comparison():
 
 
 @app.get("/explain/importance")
-def get_global_feature_importance():
+def get_global_feature_importance(
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff", "researcher")),
+):
     imp_path = Path("reports/metrics/shap_global_importance.csv")
     if not imp_path.exists():
         raise HTTPException(status_code=404, detail="Global SHAP importance file not found.")
@@ -219,7 +291,9 @@ def get_global_feature_importance():
 
 
 @app.get("/training/status")
-def get_training_status():
+def get_training_status(
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff", "researcher")),
+):
     reg_path = Path("reports/experiments/registry.csv")
     latest_bundle = None
     try:
@@ -238,7 +312,10 @@ _DB = SupportDatabase()
 
 
 @app.post("/risk/assess")
-def assess_student_risk(payload: StudentFeaturePayload):
+def assess_student_risk(
+    payload: StudentFeaturePayload,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     bundle = _get_bundle()
     df, weekly_df, posts_df = _extract_payload_tables([payload])
     _, probs, enriched = _score_dataframe(df, bundle, weekly_df=weekly_df, posts_df=posts_df)
@@ -277,7 +354,9 @@ def _load_cohort_tables():
 
 
 @app.get("/fairness/audit")
-def get_fairness_audit():
+def get_fairness_audit(
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff", "researcher")),
+):
     bundle = _get_bundle()
     df, weekly_df, posts_df = _load_cohort_tables()
     _, probs, enriched = _score_dataframe(df, bundle, weekly_df=weekly_df, posts_df=posts_df)
@@ -286,18 +365,28 @@ def get_fairness_audit():
 
 
 @app.get("/interventions")
-def list_interventions(id_student: Optional[int] = None):
+def list_interventions(
+    id_student: Optional[int] = None,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     return {"interventions": _DB.list_interventions(id_student=id_student)}
 
 
 @app.post("/interventions")
-def create_intervention(req: InterventionCreateRequest):
+def create_intervention(
+    req: InterventionCreateRequest,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     new_id = _DB.create_intervention(**req.model_dump())
     return {"id": new_id, "status": "Open"}
 
 
 @app.patch("/interventions/{intervention_id}")
-def update_intervention(intervention_id: int, req: InterventionUpdateRequest):
+def update_intervention(
+    intervention_id: int,
+    req: InterventionUpdateRequest,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     ok = _DB.update_intervention_progress(intervention_id, **req.model_dump())
     if not ok:
         raise HTTPException(status_code=404, detail="Intervention not found.")
@@ -305,12 +394,19 @@ def update_intervention(intervention_id: int, req: InterventionUpdateRequest):
 
 
 @app.get("/alerts")
-def list_alerts(status: Optional[str] = None, severity: Optional[str] = None):
+def list_alerts(
+    status: Optional[str] = None,
+    severity: Optional[str] = None,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     return {"alerts": _DB.list_alerts(status=status, severity=severity)}
 
 
 @app.post("/alerts/sync")
-def sync_cohort_alerts(limit: int = 20):
+def sync_cohort_alerts(
+    limit: int = 20,
+    _user: AuthenticatedUser = Depends(require_roles("admin")),
+):
     bundle = _get_bundle()
     df, weekly_df, posts_df = _load_cohort_tables()
     _, probs, enriched = _score_dataframe(df, bundle, weekly_df=weekly_df, posts_df=posts_df)
@@ -330,7 +426,11 @@ def sync_cohort_alerts(limit: int = 20):
 
 
 @app.patch("/alerts/{alert_id}")
-def update_alert(alert_id: int, req: AlertStatusUpdateRequest):
+def update_alert(
+    alert_id: int,
+    req: AlertStatusUpdateRequest,
+    _user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
     ok = _DB.update_alert_status(alert_id, **req.model_dump())
     if not ok:
         raise HTTPException(status_code=404, detail="Alert not found.")
@@ -338,10 +438,21 @@ def update_alert(alert_id: int, req: AlertStatusUpdateRequest):
 
 
 @app.get("/alerts/preferences")
-def get_alert_preferences(advisor_id: str = "default_advisor"):
-    return _DB.get_preferences(advisor_id)
+def get_alert_preferences(
+    advisor_id: Optional[str] = None,
+    user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
+    target_id = advisor_id or user.username
+    if user.role != "admin" and target_id != user.username:
+        raise HTTPException(status_code=403, detail="Cannot access another advisor's notification preferences.")
+    return _DB.get_preferences(target_id)
 
 
 @app.put("/alerts/preferences")
-def save_alert_preferences(req: NotificationPreferenceRequest):
+def save_alert_preferences(
+    req: NotificationPreferenceRequest,
+    user: AuthenticatedUser = Depends(require_roles("admin", "academic_staff")),
+):
+    if user.role != "admin" and req.advisor_id != user.username:
+        raise HTTPException(status_code=403, detail="Cannot modify another advisor's notification preferences.")
     return _DB.save_preferences(**req.model_dump())

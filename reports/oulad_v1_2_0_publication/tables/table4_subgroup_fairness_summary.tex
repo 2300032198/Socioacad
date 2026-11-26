@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Post-Hoc Day 56 Subgroup Fairness Disparity Summary (v1.2.0 Holdout, n=5,305)}
+\label{tab:subgroup_fairness}
+\begin{tabular}{lrrrrrr}
+\toprule
+protected\_attribute & subgroups & min\_subgroup\_n & total\_rows & max\_tpr\_gap & max\_fpr\_gap & max\_demographic\_parity\_gap \\
+\midrule
+age\_band & 3 & 40 & 5305 & 0.0850 & 0.1024 & 0.0921 \\
+disability & 2 & 527 & 5305 & 0.0292 & 0.0834 & 0.1134 \\
+gender & 2 & 2393 & 5305 & 0.0875 & 0.0087 & 0.0410 \\
+highest\_education & 5 & 49 & 5305 & 0.2199 & 0.1895 & 0.1888 \\
+imd\_band & 11 & 227 & 5305 & 0.0791 & 0.1109 & 0.1893 \\
+region & 13 & 232 & 5305 & 0.1312 & 0.1443 & 0.1342 \\
+\bottomrule
+\end{tabular}
+\end{table}

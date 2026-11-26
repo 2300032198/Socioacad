@@ -1,0 +1,32 @@
+{
+  "evidence_provenance": {
+    "day56_curves": "reports/oulad_v1_2_0/t56_track_a_holdout_predictions.parquet (n=5,305)",
+    "global_shap": "reports/oulad_v1_2_0/shap_global_importance.csv (49 Academic+VLE features)",
+    "multi_horizon_catboost": "reports/oulad_v1_2_0/oulad_v1_2_0_horizon_metrics.csv",
+    "subgroup_fairness": "reports/oulad_v1_2_0/fairness_audit.json (6 protected attributes, 0 PII)",
+    "track_a_4model_ablation": "reports/oulad_v1_2_0/oulad_v1_2_0_evaluation_summary.json (5-fold StratifiedGroupKFold OOF)"
+  },
+  "input_checksums_sha256": {
+    "fairness_audit.json": "e288238881b326ae4b4e99a8a471b5c24843f4926190446061e94fb1a8c48ed0",
+    "oulad_v1_2_0_disaggregated_outcomes.csv": "b4f4a9e7c198ce8feb7fe37916069741c842b8cc69ec3795c7ab1914745ba291",
+    "oulad_v1_2_0_evaluation_summary.json": "6a58d2bad79a7e19f6d3101c18101fea900f82ea29d6704bdfceda76f212f6f2",
+    "oulad_v1_2_0_horizon_metrics.csv": "0b3a61dce3f5d6b6080d6bd04bd161e1557d61dc87c457c09e30b4f90a232018",
+    "shap_global_importance.csv": "df817c0e72d76668c68f100f3f930da0363af743e7dfb0dc81725f2c5e4a4167",
+    "t56_track_a_holdout_predictions.parquet": "dfc65ddd2e0b662a73b7de0cc4607bafbb0c8ff8ab6a3df47d3beae4d87fd0b1"
+  },
+  "output_checksums_sha256": {
+    "figures/fig1_day56_roc_pr_curves.png": "c6d4d54e833b868282b15ac30e7c14a87f1145586ffac48a61d9bc146103820e",
+    "figures/fig2_day56_calibration_curve.png": "cc90d6aaf9410700e8e8809528a6f243855cd7f40136b94ce5d70a7f4a68fa46",
+    "figures/fig3_day56_global_shap_top15.png": "ad94e3ac8326f9e6135ad74f5e42b655f39d52119876c8e4e86dee7959222375",
+    "figures/fig4_day56_fairness_gaps.png": "9cdc4f0c363a81dc158027efe437a66dc3a964a0034459e1e6f0de7a848e6873",
+    "tables/table1_track_a_4model_ablation.csv": "285c97b0653d6a382392d1b1a8c6c3e2b7544685646f38ec3f14d06de8a6826f",
+    "tables/table1_track_a_4model_ablation.tex": "ad2be37470f30596f9edda27d8eec4f25522ad0806829f057392d892ee743b6f",
+    "tables/table2_multi_horizon_catboost_summary.csv": "0b3a61dce3f5d6b6080d6bd04bd161e1557d61dc87c457c09e30b4f90a232018",
+    "tables/table2_multi_horizon_catboost_summary.tex": "7d9921d2e475e065657b7cc6ae35fa115045f51df3830b2ce17169a23d0d5277",
+    "tables/table3_disaggregated_outcomes.csv": "b4f4a9e7c198ce8feb7fe37916069741c842b8cc69ec3795c7ab1914745ba291",
+    "tables/table3_disaggregated_outcomes.tex": "625e7214677eb5efdc2a8f985e4106261bd27d6b4945d6b68a72e81426427514",
+    "tables/table4_subgroup_fairness_summary.csv": "ea4b5d258bdb9e5773685d2469e45b20f3af8953ccbbf9f427bf56d5fb6aa14f",
+    "tables/table4_subgroup_fairness_summary.tex": "2aaa2d4c1f86fbbacc99f1ea75890786b7a0d3590c42f963b30275496ad57687"
+  },
+  "phase": "7.5.5-P5-S2A"
+}

@@ -1,0 +1,13 @@
+# SocioAcad-Net — Streamlit server configuration
+# Launch from the project root:
+#   .venv_mac/bin/streamlit run src/dashboard/app.py --server.port 8501 --server.address 127.0.0.1
+# Or with python -m:
+#   .venv_mac/bin/python -m streamlit run src/dashboard/app.py
+
+[server]
+port = 8501
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false

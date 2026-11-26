@@ -121,8 +121,9 @@ def test_production_bundle_serialization_and_consistency():
     np.testing.assert_allclose(p1, p2)
 
 
-def test_api_endpoints_and_error_handling():
+def test_api_endpoints_and_error_handling(auth_headers):
     client = TestClient(app)
+    hdrs = auth_headers("admin")
 
     r_health = client.get("/health")
     assert r_health.status_code == 200
@@ -139,27 +140,27 @@ def test_api_endpoints_and_error_handling():
         "sentiment_trend_slope": -0.05,
         "late_term_spsvi_delta": 0.08,
     }
-    r_pred = client.post("/predict", json=payload)
+    r_pred = client.post("/predict", json=payload, headers=hdrs)
     assert r_pred.status_code == 200
     body = r_pred.json()
     assert 0.0 <= body["risk_probability"] <= 1.0
     assert body["advisory_only"] is True
     assert body["risk_tier"] in {"CRITICAL", "MODERATE", "ON_TRACK"}
 
-    r_batch = client.post("/predict/batch", json={"students": [payload, payload]})
+    r_batch = client.post("/predict/batch", json={"students": [payload, payload]}, headers=hdrs)
     assert r_batch.status_code == 200
     assert r_batch.json()["count"] == 2
 
-    r_expl = client.post("/explain/predict", json=payload)
+    r_expl = client.post("/explain/predict", json=payload, headers=hdrs)
     assert r_expl.status_code == 200
     assert "positive_contributing_factors" in r_expl.json()
     assert "negative_contributing_factors" in r_expl.json()
 
     # Invalid score (>100) triggers Pydantic 422 validation error
     bad_payload = {**payload, "mean_assessment_score": 150.0}
-    assert client.post("/predict", json=bad_payload).status_code == 422
+    assert client.post("/predict", json=bad_payload, headers=hdrs).status_code == 422
 
-    assert client.get("/models/metrics").status_code == 200
-    assert client.get("/models/comparison").status_code == 200
-    assert client.get("/explain/importance").status_code == 200
-    assert client.get("/training/status").status_code == 200
+    assert client.get("/models/metrics", headers=hdrs).status_code == 200
+    assert client.get("/models/comparison", headers=hdrs).status_code == 200
+    assert client.get("/explain/importance", headers=hdrs).status_code == 200
+    assert client.get("/training/status", headers=hdrs).status_code == 200

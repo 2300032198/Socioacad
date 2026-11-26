@@ -37,7 +37,7 @@ def test_training_serving_engineered_feature_and_holdout_parity():
     assert met["confusion_matrix"] == expected["confusion_matrix"]
 
 
-def test_missing_social_post_input_rejected_strictly():
+def test_missing_social_post_input_rejected_strictly(auth_headers):
     """2 & 4. Missing social-post input or missing required features are rejected, never zero-filled."""
     df = pd.DataFrame([{
         "id_student": 100001,
@@ -58,14 +58,15 @@ def test_missing_social_post_input_rejected_strictly():
         "total_vle_clicks": 500.0,
         "spsvi_score": 0.40,
     }
-    r = client.post("/predict", json=incomplete_payload)
+    r = client.post("/predict", json=incomplete_payload, headers=auth_headers("academic_staff"))
     assert r.status_code == 422
     assert "sentiment_trend_slope" in r.json()["detail"] or "late_term_spsvi_delta" in r.json()["detail"]
 
 
-def test_valid_social_post_input_parity_between_raw_posts_and_derived_slope():
+def test_valid_social_post_input_parity_between_raw_posts_and_derived_slope(auth_headers):
     """3, 5, 6 & 8. Supplying raw social_posts + weekly_records matches pre-computed derived slopes."""
     client = TestClient(app)
+    hdrs = auth_headers("academic_staff")
 
     posts = [
         {"week": 1, "sentiment_polarity": 0.6},
@@ -89,19 +90,19 @@ def test_valid_social_post_input_parity_between_raw_posts_and_derived_slope():
     payload_raw = {**base, "social_posts": posts, "weekly_records": weeks}
     payload_derived = {**base, "sentiment_trend_slope": -0.20, "late_term_spsvi_delta": 0.30}
 
-    r_raw = client.post("/predict", json=payload_raw)
-    r_der = client.post("/predict", json=payload_derived)
+    r_raw = client.post("/predict", json=payload_raw, headers=hdrs)
+    r_der = client.post("/predict", json=payload_derived, headers=hdrs)
     assert r_raw.status_code == 200
     assert r_der.status_code == 200
     assert r_raw.json()["risk_probability"] == pytest.approx(r_der.json()["risk_probability"], abs=1e-6)
     assert r_raw.json()["risk_tier"] == r_der.json()["risk_tier"]
 
     # Batch parity
-    r_batch = client.post("/predict/batch", json={"students": [payload_raw, payload_derived]})
+    r_batch = client.post("/predict/batch", json={"students": [payload_raw, payload_derived]}, headers=hdrs)
     assert r_batch.status_code == 200
     preds = r_batch.json()["predictions"]
     assert preds[0]["risk_probability"] == pytest.approx(preds[1]["risk_probability"], abs=1e-6)
 
     # Explanation & risk assessment workflows
-    assert client.post("/explain/predict", json=payload_raw).status_code == 200
-    assert client.post("/risk/assess", json=payload_raw).status_code == 200
+    assert client.post("/explain/predict", json=payload_raw, headers=hdrs).status_code == 200
+    assert client.post("/risk/assess", json=payload_raw, headers=hdrs).status_code == 200

@@ -1,0 +1,401 @@
+{
+  "attributes": {
+    "age_band": {
+      "max_demographic_parity_gap": 0.092109,
+      "max_fpr_gap": 0.102394,
+      "max_tpr_gap": 0.085008,
+      "min_subgroup_n": 40,
+      "subgroup_count": 3,
+      "subgroups": {
+        "0-35": {
+          "brier": 0.161118,
+          "flagged_rate": 0.517109,
+          "fpr": 0.302394,
+          "n": 3653,
+          "positive_rate": 0.439639,
+          "roc_auc": 0.834657,
+          "tpr": 0.790785
+        },
+        "35-55": {
+          "brier": 0.163004,
+          "flagged_rate": 0.436104,
+          "fpr": 0.267662,
+          "n": 1612,
+          "positive_rate": 0.376551,
+          "roc_auc": 0.813168,
+          "tpr": 0.714992
+        },
+        "55<=": {
+          "brier": 0.150202,
+          "flagged_rate": 0.425,
+          "fpr": 0.2,
+          "n": 40,
+          "positive_rate": 0.375,
+          "roc_auc": 0.865333,
+          "tpr": 0.8
+        }
+      },
+      "total_rows_audited": 5305
+    },
+    "disability": {
+      "max_demographic_parity_gap": 0.113392,
+      "max_fpr_gap": 0.083443,
+      "max_tpr_gap": 0.029152,
+      "min_subgroup_n": 527,
+      "subgroup_count": 2,
+      "subgroups": {
+        "N": {
+          "brier": 0.160159,
+          "flagged_rate": 0.480536,
+          "fpr": 0.283492,
+          "n": 4778,
+          "positive_rate": 0.407911,
+          "roc_auc": 0.829021,
+          "tpr": 0.766547
+        },
+        "Y": {
+          "brier": 0.174751,
+          "flagged_rate": 0.593928,
+          "fpr": 0.366935,
+          "n": 527,
+          "positive_rate": 0.529412,
+          "roc_auc": 0.819647,
+          "tpr": 0.795699
+        }
+      },
+      "total_rows_audited": 5305
+    },
+    "gender": {
+      "max_demographic_parity_gap": 0.041017,
+      "max_fpr_gap": 0.008678,
+      "max_tpr_gap": 0.087503,
+      "min_subgroup_n": 2393,
+      "subgroup_count": 2,
+      "subgroups": {
+        "F": {
+          "brier": 0.174369,
+          "flagged_rate": 0.469285,
+          "fpr": 0.294908,
+          "n": 2393,
+          "positive_rate": 0.40911,
+          "roc_auc": 0.796675,
+          "tpr": 0.721144
+        },
+        "M": {
+          "brier": 0.151122,
+          "flagged_rate": 0.510302,
+          "fpr": 0.28623,
+          "n": 2912,
+          "positive_rate": 0.428915,
+          "roc_auc": 0.853356,
+          "tpr": 0.808647
+        }
+      },
+      "total_rows_audited": 5305
+    },
+    "highest_education": {
+      "max_demographic_parity_gap": 0.188828,
+      "max_fpr_gap": 0.189471,
+      "max_tpr_gap": 0.219902,
+      "min_subgroup_n": 49,
+      "subgroup_count": 5,
+      "subgroups": {
+        "A Level or Equivalent": {
+          "brier": 0.154673,
+          "flagged_rate": 0.456569,
+          "fpr": 0.280798,
+          "n": 2291,
+          "positive_rate": 0.365779,
+          "roc_auc": 0.829951,
+          "tpr": 0.761337
+        },
+        "HE Qualification": {
+          "brier": 0.153189,
+          "flagged_rate": 0.426557,
+          "fpr": 0.260105,
+          "n": 851,
+          "positive_rate": 0.331375,
+          "roc_auc": 0.82826,
+          "tpr": 0.762411
+        },
+        "Lower Than A Level": {
+          "brier": 0.172029,
+          "flagged_rate": 0.556256,
+          "fpr": 0.322804,
+          "n": 2062,
+          "positive_rate": 0.508729,
+          "roc_auc": 0.822902,
+          "tpr": 0.781697
+        },
+        "No Formal quals": {
+          "brier": 0.155297,
+          "flagged_rate": 0.615385,
+          "fpr": 0.133333,
+          "n": 52,
+          "positive_rate": 0.711538,
+          "roc_auc": 0.876577,
+          "tpr": 0.810811
+        },
+        "Post Graduate Qualification": {
+          "brier": 0.200294,
+          "flagged_rate": 0.428571,
+          "fpr": 0.296296,
+          "n": 49,
+          "positive_rate": 0.44898,
+          "roc_auc": 0.762626,
+          "tpr": 0.590909
+        }
+      },
+      "total_rows_audited": 5305
+    },
+    "imd_band": {
+      "max_demographic_parity_gap": 0.189283,
+      "max_fpr_gap": 0.110896,
+      "max_tpr_gap": 0.079058,
+      "min_subgroup_n": 227,
+      "subgroup_count": 11,
+      "subgroups": {
+        "0-10%": {
+          "brier": 0.176595,
+          "flagged_rate": 0.587452,
+          "fpr": 0.328889,
+          "n": 526,
+          "positive_rate": 0.572243,
+          "roc_auc": 0.821299,
+          "tpr": 0.780731
+        },
+        "10-20": {
+          "brier": 0.157682,
+          "flagged_rate": 0.546314,
+          "fpr": 0.318021,
+          "n": 529,
+          "positive_rate": 0.465028,
+          "roc_auc": 0.843467,
+          "tpr": 0.808943
+        },
+        "20-30%": {
+          "brier": 0.1633,
+          "flagged_rate": 0.52677,
+          "fpr": 0.305921,
+          "n": 579,
+          "positive_rate": 0.474957,
+          "roc_auc": 0.829187,
+          "tpr": 0.770909
+        },
+        "30-40%": {
+          "brier": 0.165143,
+          "flagged_rate": 0.517007,
+          "fpr": 0.320359,
+          "n": 588,
+          "positive_rate": 0.431973,
+          "roc_auc": 0.824385,
+          "tpr": 0.775591
+        },
+        "40-50%": {
+          "brier": 0.165665,
+          "flagged_rate": 0.499086,
+          "fpr": 0.290221,
+          "n": 547,
+          "positive_rate": 0.420475,
+          "roc_auc": 0.827363,
+          "tpr": 0.786957
+        },
+        "50-60%": {
+          "brier": 0.164586,
+          "flagged_rate": 0.501984,
+          "fpr": 0.309028,
+          "n": 504,
+          "positive_rate": 0.428571,
+          "roc_auc": 0.823929,
+          "tpr": 0.759259
+        },
+        "60-70%": {
+          "brier": 0.155873,
+          "flagged_rate": 0.454139,
+          "fpr": 0.275618,
+          "n": 447,
+          "positive_rate": 0.36689,
+          "roc_auc": 0.827502,
+          "tpr": 0.762195
+        },
+        "70-80%": {
+          "brier": 0.158902,
+          "flagged_rate": 0.443709,
+          "fpr": 0.262238,
+          "n": 453,
+          "positive_rate": 0.368653,
+          "roc_auc": 0.829771,
+          "tpr": 0.754491
+        },
+        "80-90%": {
+          "brier": 0.158923,
+          "flagged_rate": 0.435897,
+          "fpr": 0.261905,
+          "n": 468,
+          "positive_rate": 0.371795,
+          "roc_auc": 0.820608,
+          "tpr": 0.729885
+        },
+        "90-100%": {
+          "brier": 0.148593,
+          "flagged_rate": 0.398169,
+          "fpr": 0.217993,
+          "n": 437,
+          "positive_rate": 0.338673,
+          "roc_auc": 0.841579,
+          "tpr": 0.75
+        },
+        "Missing": {
+          "brier": 0.153464,
+          "flagged_rate": 0.414097,
+          "fpr": 0.316092,
+          "n": 227,
+          "positive_rate": 0.23348,
+          "roc_auc": 0.780254,
+          "tpr": 0.735849
+        }
+      },
+      "total_rows_audited": 5305
+    },
+    "region": {
+      "max_demographic_parity_gap": 0.134246,
+      "max_fpr_gap": 0.144348,
+      "max_tpr_gap": 0.131167,
+      "min_subgroup_n": 232,
+      "subgroup_count": 13,
+      "subgroups": {
+        "East Anglian Region": {
+          "brier": 0.157428,
+          "flagged_rate": 0.458699,
+          "fpr": 0.272472,
+          "n": 569,
+          "positive_rate": 0.374341,
+          "roc_auc": 0.8321,
+          "tpr": 0.769953
+        },
+        "East Midlands Region": {
+          "brier": 0.157252,
+          "flagged_rate": 0.474432,
+          "fpr": 0.264423,
+          "n": 352,
+          "positive_rate": 0.409091,
+          "roc_auc": 0.839109,
+          "tpr": 0.777778
+        },
+        "Ireland": {
+          "brier": 0.162696,
+          "flagged_rate": 0.422414,
+          "fpr": 0.289474,
+          "n": 232,
+          "positive_rate": 0.344828,
+          "roc_auc": 0.806702,
+          "tpr": 0.675
+        },
+        "London Region": {
+          "brier": 0.167606,
+          "flagged_rate": 0.55666,
+          "fpr": 0.351449,
+          "n": 503,
+          "positive_rate": 0.451292,
+          "roc_auc": 0.824323,
+          "tpr": 0.806167
+        },
+        "North Region": {
+          "brier": 0.156057,
+          "flagged_rate": 0.457237,
+          "fpr": 0.290816,
+          "n": 304,
+          "positive_rate": 0.355263,
+          "roc_auc": 0.820129,
+          "tpr": 0.759259
+        },
+        "North Western Region": {
+          "brier": 0.174457,
+          "flagged_rate": 0.546948,
+          "fpr": 0.333333,
+          "n": 426,
+          "positive_rate": 0.492958,
+          "roc_auc": 0.816468,
+          "tpr": 0.766667
+        },
+        "Scotland": {
+          "brier": 0.160261,
+          "flagged_rate": 0.511924,
+          "fpr": 0.271903,
+          "n": 629,
+          "positive_rate": 0.473768,
+          "roc_auc": 0.838891,
+          "tpr": 0.778523
+        },
+        "South East Region": {
+          "brier": 0.163765,
+          "flagged_rate": 0.45,
+          "fpr": 0.285714,
+          "n": 340,
+          "positive_rate": 0.361765,
+          "roc_auc": 0.807426,
+          "tpr": 0.739837
+        },
+        "South Region": {
+          "brier": 0.16255,
+          "flagged_rate": 0.481928,
+          "fpr": 0.300319,
+          "n": 498,
+          "positive_rate": 0.371486,
+          "roc_auc": 0.824687,
+          "tpr": 0.789189
+        },
+        "South West Region": {
+          "brier": 0.148142,
+          "flagged_rate": 0.478774,
+          "fpr": 0.281746,
+          "n": 424,
+          "positive_rate": 0.40566,
+          "roc_auc": 0.854547,
+          "tpr": 0.767442
+        },
+        "Wales": {
+          "brier": 0.160706,
+          "flagged_rate": 0.541076,
+          "fpr": 0.295455,
+          "n": 353,
+          "positive_rate": 0.501416,
+          "roc_auc": 0.848405,
+          "tpr": 0.785311
+        },
+        "West Midlands Region": {
+          "brier": 0.175725,
+          "flagged_rate": 0.5,
+          "fpr": 0.311628,
+          "n": 374,
+          "positive_rate": 0.425134,
+          "roc_auc": 0.797104,
+          "tpr": 0.754717
+        },
+        "Yorkshire Region": {
+          "brier": 0.152477,
+          "flagged_rate": 0.448505,
+          "fpr": 0.207101,
+          "n": 301,
+          "positive_rate": 0.438538,
+          "roc_auc": 0.850099,
+          "tpr": 0.757576
+        }
+      },
+      "total_rows_audited": 5305
+    }
+  },
+  "holdout_rows_audited": 5305,
+  "phase": "7.5.4-S5",
+  "pii_exported": false,
+  "primary_horizon_day": 56,
+  "protected_attributes": [
+    "gender",
+    "imd_band",
+    "age_band",
+    "disability",
+    "region",
+    "highest_education"
+  ],
+  "release_version": "v1.2.0"
+}

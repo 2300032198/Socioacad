@@ -1,0 +1,13 @@
+horizon,track,final_result,count,flagged_rate,mean_risk_prob
+T28,Track_A_Holdout,Fail,1411,0.804394,0.580895
+T28,Track_A_Holdout,Withdrawn,1020,0.795098,0.591325
+T28,Track_A_Holdout,Pass,2463,0.465286,0.351519
+T28,Track_A_Holdout,Distinction,614,0.216612,0.238845
+T56,Track_A_Holdout,Fail,1399,0.783417,0.630034
+T56,Track_A_Holdout,Withdrawn,829,0.747889,0.605743
+T56,Track_A_Holdout,Pass,2457,0.341473,0.30505
+T56,Track_A_Holdout,Distinction,620,0.087097,0.170942
+T84,Track_A_Holdout,Fail,1400,0.794286,0.645251
+T84,Track_A_Holdout,Withdrawn,668,0.739521,0.616841
+T84,Track_A_Holdout,Pass,2486,0.270716,0.270734
+T84,Track_A_Holdout,Distinction,591,0.045685,0.127167

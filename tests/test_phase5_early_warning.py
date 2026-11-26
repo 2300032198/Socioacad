@@ -91,8 +91,9 @@ def test_subgroup_fairness_audit():
     assert len(res["subgroups"]["gender"]) == 2
 
 
-def test_phase5_api_endpoints():
+def test_phase5_api_endpoints(auth_headers):
     client = TestClient(app)
+    hdrs = auth_headers("admin")
     payload = {
         "id_student": 100010,
         "mean_assessment_score": 44.0,
@@ -102,7 +103,7 @@ def test_phase5_api_endpoints():
         "sentiment_trend_slope": -0.04,
         "late_term_spsvi_delta": 0.09,
     }
-    r = client.post("/risk/assess", json=payload)
+    r = client.post("/risk/assess", json=payload, headers=hdrs)
     assert r.status_code == 200
     body = r.json()
     assert body["risk_tier"] in {"LOW", "MODERATE", "HIGH", "CRITICAL"}
@@ -110,9 +111,9 @@ def test_phase5_api_endpoints():
     assert "warning_indicators" in body
     assert "recommendations" in body
 
-    r_fair = client.get("/fairness/audit")
+    r_fair = client.get("/fairness/audit", headers=hdrs)
     assert r_fair.status_code == 200
     assert "subgroups" in r_fair.json()
 
-    r_pref = client.get("/alerts/preferences")
+    r_pref = client.get("/alerts/preferences", headers=hdrs)
     assert r_pref.status_code == 200

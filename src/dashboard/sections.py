@@ -8,12 +8,19 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.api.auth import AuthenticatedUser
 from src.dashboard.data_service import (
+    generate_csv_bytes,
     generate_excel_bytes,
     generate_pdf_bytes,
     predict_single_with_explanation,
     score_students_live,
     validate_batch_csv,
+)
+from src.dashboard.security import (
+    authorize_section,
+    filter_authorized_students,
+    resolve_authorized_advisor_id,
 )
 from src.dashboard.theme import PALETTE, apply_chart_theme, render_page_header
 from src.explain.alerting import generate_student_alert_summary
@@ -47,7 +54,7 @@ def _get_scored_master(
             posts_df=data.get("posts_df"),
         )
     df = master_df.copy()
-    prob = df.get("socioacad_risk_prob", pd.Series(0.0, index=df.index))
+    prob = pd.Series(0.0, index=df.index)
     df["predicted_risk_prob"] = prob
     tau = threshold or 0.50
     df["predicted_at_risk"] = (prob >= tau).astype(int)
@@ -55,10 +62,35 @@ def _get_scored_master(
     return df
 
 
+def _require_section_access(
+    section_name: str,
+    current_user: Optional[AuthenticatedUser] = None,
+) -> AuthenticatedUser:
+    user = current_user or st.session_state.get("current_user")
+    authorize_section(user, section_name)
+    return user
+
+
+def _get_authorized_scored_master(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    user: AuthenticatedUser,
+) -> pd.DataFrame:
+    scored = _get_scored_master(data, engine, threshold)
+    return filter_authorized_students(scored, user)
+
+
 # ---------------------------------------------------------------------------
 # 1. OVERVIEW DASHBOARD
 # ---------------------------------------------------------------------------
-def render_overview(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_overview(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("1. Overview Dashboard", current_user)
     render_page_header(
         "Overview Dashboard",
         "Cohort-wide academic performance, live risk predictions, subject trends, and early-warning alerts.",
@@ -162,12 +194,18 @@ def render_overview(data: Dict[str, Any], engine: Optional[Dict[str, Any]], thre
 # ---------------------------------------------------------------------------
 # 2. STUDENTS (MANAGEMENT & PROFILE)
 # ---------------------------------------------------------------------------
-def render_students(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_students(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    user = _require_section_access("2. Students", current_user)
     render_page_header(
         "Student Management",
         "Search, filter, sort, and inspect all student profiles, assessment history, VLE attendance, and live predictions.",
     )
-    scored_df = _get_scored_master(data, engine, threshold)
+    scored_df = _get_authorized_scored_master(data, engine, threshold, user)
     assess_df = data["assess_df"]
     weekly_df = data["weekly_df"]
 
@@ -260,17 +298,25 @@ def render_students(data: Dict[str, Any], engine: Optional[Dict[str, Any]], thre
                 ("Advisory Summary", [res["alert"]["full_narrative"]]),
                 ("Disclaimer", [res["explanation"]["disclaimer"]]),
             ],
+            user=user,
+            contains_student_pii=True,
         )
         col_btn1.download_button("Download Student PDF Report", data=pdf_bytes, file_name=f"student_{int(sel_sid)}_report.pdf", mime="application/pdf")
 
-    xls_bytes = generate_excel_bytes({"Student_Profile": pd.DataFrame([rec])})
+    xls_bytes = generate_excel_bytes({"Student_Profile": pd.DataFrame([rec])}, user=user, contains_student_pii=True)
     col_btn2.download_button("Download Student Excel", data=xls_bytes, file_name=f"student_{int(sel_sid)}_profile.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
 # ---------------------------------------------------------------------------
 # 3. PERFORMANCE PREDICTION
 # ---------------------------------------------------------------------------
-def render_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_prediction(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("3. Performance Prediction", current_user)
     render_page_header(
         "Performance Prediction",
         "Interactive student risk prediction using the calibrated production model with live SHAP explanations.",
@@ -424,7 +470,13 @@ def render_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any]], th
 # ---------------------------------------------------------------------------
 # 4. BATCH PREDICTION
 # ---------------------------------------------------------------------------
-def render_batch_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_batch_prediction(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    user = _require_section_access("4. Batch Prediction", current_user)
     render_page_header(
         "Batch Prediction",
         "Upload a student CSV cohort, validate columns and ranges, run live batch inference, and export results.",
@@ -436,7 +488,7 @@ def render_batch_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any
     sample_df = data["master_df"].head(10).drop(columns=["is_at_risk", "final_result", "socioacad_risk_prob"], errors="ignore")
     st.download_button(
         "Download Sample Batch CSV Template",
-        data=sample_df.to_csv(index=False).encode("utf-8"),
+        data=generate_csv_bytes(sample_df, user=user, contains_student_pii=False),
         file_name="batch_prediction_template.csv",
         mime="text/csv",
     )
@@ -450,6 +502,10 @@ def render_batch_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any
         up_df = pd.read_csv(uploaded)
     except Exception as exc:
         st.error(f"Could not parse CSV file: {exc}")
+        return
+
+    if len(up_df) > 500:
+        st.error("Batch upload exceeds the maximum limit of 500 student rows per request.")
         return
 
     st.subheader("Data Preview")
@@ -483,19 +539,25 @@ def render_batch_prediction(data: Dict[str, Any], engine: Optional[Dict[str, Any
         st.plotly_chart(apply_chart_theme(fig_b, 280), use_container_width=True)
 
         d1, d2 = st.columns(2)
-        d1.download_button("Download Results (CSV)", data=scored.to_csv(index=False).encode("utf-8"), file_name="batch_predictions.csv", mime="text/csv")
-        d2.download_button("Download Results (Excel)", data=generate_excel_bytes({"Batch_Predictions": scored}), file_name="batch_predictions.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        d1.download_button("Download Results (CSV)", data=generate_csv_bytes(scored, user=user, contains_student_pii=True), file_name="batch_predictions.csv", mime="text/csv")
+        d2.download_button("Download Results (Excel)", data=generate_excel_bytes({"Batch_Predictions": scored}, user=user, contains_student_pii=True), file_name="batch_predictions.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
 # ---------------------------------------------------------------------------
 # 5. RISK ANALYSIS
 # ---------------------------------------------------------------------------
-def render_risk_analysis(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_risk_analysis(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    user = _require_section_access("5. Risk Analysis", current_user)
     render_page_header(
         "Risk Analysis",
         "Cohort risk distribution, high-risk student table, risk-factor associations, and individual drill-down.",
     )
-    scored_df = _get_scored_master(data, engine, threshold)
+    scored_df = _get_authorized_scored_master(data, engine, threshold, user)
     if scored_df.empty:
         st.info("No data available.")
         return
@@ -543,12 +605,18 @@ def render_risk_analysis(data: Dict[str, Any], engine: Optional[Dict[str, Any]],
 # ---------------------------------------------------------------------------
 # 6. EARLY WARNING CENTER (4-TIER RISK, ALERTS, INTERVENTIONS & PREFERENCES)
 # ---------------------------------------------------------------------------
-def render_early_warning(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_early_warning(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    user = _require_section_access("6. Early Warning Center", current_user)
     render_page_header(
         "Early Warning Center",
         "Validated 4-tier risk engine, SQLite-backed alert management, teacher interventions, and notification preferences.",
     )
-    scored_df = _get_scored_master(data, engine, threshold)
+    scored_df = _get_authorized_scored_master(data, engine, threshold, user)
     attn_df = data["attn_df"]
     if scored_df.empty:
         return
@@ -581,14 +649,22 @@ def render_early_warning(data: Dict[str, Any], engine: Optional[Dict[str, Any]],
     tab_alerts, tab_int, tab_prefs = st.tabs(["Alert Management", "Teacher Interventions", "Notification Preferences"])
 
     with tab_alerts:
-        if st.button("Sync Top High/Critical Cohort Alerts to Database", type="primary"):
-            top_flagged = enriched[enriched["tier_4"].isin(["HIGH", "CRITICAL"])].sort_values("predicted_risk_prob", ascending=False).head(15)
-            for _, r in top_flagged.iterrows():
-                inds = detect_warning_indicators(r.to_dict())
-                db.create_alert(int(r["id_student"]), str(r["tier_4"]), float(r["predicted_risk_prob"]), inds)
-            st.success(f"Synced {len(top_flagged)} High/Critical alerts.")
+        if user.role == "admin":
+            if st.button("Sync Top High/Critical Cohort Alerts to Database", type="primary"):
+                top_flagged = enriched[enriched["tier_4"].isin(["HIGH", "CRITICAL"])].sort_values("predicted_risk_prob", ascending=False).head(15)
+                for _, r in top_flagged.iterrows():
+                    inds = detect_warning_indicators(r.to_dict())
+                    db.create_alert(
+                        int(r["id_student"]),
+                        str(r["tier_4"]),
+                        float(r["predicted_risk_prob"]),
+                        inds,
+                        actor=user,
+                        sync_mode=True,
+                    )
+                st.success(f"Synced {len(top_flagged)} High/Critical alerts.")
 
-        alerts = db.list_alerts()
+        alerts = db.list_alerts(actor=user)
         if alerts:
             st.dataframe(
                 pd.DataFrame([{
@@ -609,7 +685,7 @@ def render_early_warning(data: Dict[str, Any], engine: Optional[Dict[str, Any]],
             ack_by = c_a2.text_input("Advisor Name", value="Academic Advisor")
             res_note = c_a3.text_input("Resolution Note", placeholder="Contacted student")
             if st.button("Update Alert Status"):
-                db.update_alert_status(int(a_id), new_status, ack_by, res_note or None)
+                db.update_alert_status(int(a_id), new_status, ack_by, res_note or None, actor=user)
                 st.success(f"Alert #{a_id} updated to {new_status}.")
         else:
             st.info("No alerts in database yet. Click 'Sync Top High/Critical Cohort Alerts' to populate.")
@@ -637,12 +713,13 @@ def render_early_warning(data: Dict[str, Any], engine: Optional[Dict[str, Any]],
                         follow_up_date=f_date,
                         baseline_score=float(s_row["mean_assessment_score"]),
                         baseline_risk_prob=float(s_row["predicted_risk_prob"]),
+                        actor=user,
                     )
                     st.success(f"Intervention created for Student #{int(sel_sid)}.")
                 else:
                     st.warning("Please enter an intervention note.")
 
-        interventions = db.list_interventions()
+        interventions = db.list_interventions(actor=user)
         if interventions:
             st.subheader("Intervention Records & Before/After Progress")
             int_df = pd.DataFrame(interventions)
@@ -654,28 +731,35 @@ def render_early_warning(data: Dict[str, Any], engine: Optional[Dict[str, Any]],
             u_score = u2.number_input("Follow-up Score", 0.0, 100.0, 68.0)
             u_risk = u3.number_input("Follow-up Risk Prob", 0.0, 1.0, 0.25)
             if st.button("Save Progress Update"):
-                db.update_intervention_progress(int(upd_id), status=u_status, followup_score=u_score, followup_risk_prob=u_risk)
+                db.update_intervention_progress(int(upd_id), status=u_status, followup_score=u_score, followup_risk_prob=u_risk, actor=user)
                 st.success(f"Updated Intervention #{upd_id}.")
 
     with tab_prefs:
-        prefs = db.get_preferences()
+        adv_id = resolve_authorized_advisor_id(user)
+        prefs = db.get_preferences(adv_id, actor=user)
         email_en = st.checkbox("Enable Email Digest Alerts", value=prefs["email_enabled"])
         min_sev = st.selectbox("Minimum Alert Severity", ["LOW", "MODERATE", "HIGH", "CRITICAL"], index=["LOW", "MODERATE", "HIGH", "CRITICAL"].index(prefs["min_severity"]))
         freq = st.selectbox("Digest Frequency", ["realtime", "daily", "weekly"], index=["realtime", "daily", "weekly"].index(prefs["digest_frequency"]))
         if st.button("Save Notification Preferences"):
-            db.save_preferences("default_advisor", email_en, min_sev, freq)
+            db.save_preferences(adv_id, email_en, min_sev, freq, actor=user)
             st.success("Notification preferences saved to database.")
 
 
 # ---------------------------------------------------------------------------
 # 7. AI RECOMMENDATIONS
 # ---------------------------------------------------------------------------
-def render_ai_recommendations(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_ai_recommendations(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    user = _require_section_access("7. AI Recommendations", current_user)
     render_page_header(
         "AI Recommendations",
         "Evidence-linked academic recommendations, warning indicator diagnostics, and model uncertainty.",
     )
-    scored_df = _get_scored_master(data, engine, threshold)
+    scored_df = _get_authorized_scored_master(data, engine, threshold, user)
     if scored_df.empty or engine is None:
         st.info("Load dataset and production bundle to generate personalized recommendations.")
         return
@@ -712,7 +796,11 @@ def render_ai_recommendations(data: Dict[str, Any], engine: Optional[Dict[str, A
 # ---------------------------------------------------------------------------
 # 8. ACADEMIC ANALYTICS
 # ---------------------------------------------------------------------------
-def render_academic_analytics(data: Dict[str, Any]):
+def render_academic_analytics(
+    data: Dict[str, Any],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("8. Academic Analytics", current_user)
     render_page_header(
         "Academic Analytics",
         "Deep-dive analytics across modules, Digital Behaviour Personas, and demographic subgroups.",
@@ -750,7 +838,11 @@ def render_academic_analytics(data: Dict[str, Any]):
 # ---------------------------------------------------------------------------
 # 9. MODEL LABORATORY
 # ---------------------------------------------------------------------------
-def render_model_laboratory(data: Dict[str, Any]):
+def render_model_laboratory(
+    data: Dict[str, Any],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("9. Model Laboratory", current_user)
     render_page_header(
         "Model Laboratory",
         "Controlled comparison of all 22 ML, Deep Learning, and Ensemble models across 5-Fold CV (Dev) and Untouched 20% Holdout Test.",
@@ -804,7 +896,13 @@ def render_model_laboratory(data: Dict[str, Any]):
 # ---------------------------------------------------------------------------
 # 10. MODEL EXPLAINABILITY
 # ---------------------------------------------------------------------------
-def render_explainability(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_explainability(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("10. Model Explainability", current_user)
     render_page_header(
         "Model Explainability (SHAP)",
         "Global feature importance and individual student SHAP attributions. Values reflect statistical associations, not proven causation.",
@@ -846,57 +944,76 @@ def render_explainability(data: Dict[str, Any], engine: Optional[Dict[str, Any]]
 # ---------------------------------------------------------------------------
 # 11. REPORTS
 # ---------------------------------------------------------------------------
-def render_reports(data: Dict[str, Any], engine: Optional[Dict[str, Any]], threshold: Optional[float]):
+def render_reports(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    threshold: Optional[float],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    user = _require_section_access("11. Reports", current_user)
     render_page_header(
         "Reports & Exports",
         "Generate and download Individual Student, Class/Module, Performance, Risk, and Model Evaluation reports in PDF and Excel formats.",
     )
-    scored_df = _get_scored_master(data, engine, threshold)
     comp_df = data["comp_df"]
-
-    if scored_df.empty:
-        return
 
     r1, r2 = st.columns(2)
     with r1:
         st.subheader("Cohort & Risk Reports")
-        risk_only = scored_df[scored_df["predicted_at_risk"] == 1].sort_values("predicted_risk_prob", ascending=False)
-        mod_summary = scored_df.groupby("code_module").agg(
-            Students=("id_student", "count"),
-            Mean_Score=("mean_assessment_score", "mean"),
-            At_Risk_Count=("predicted_at_risk", "sum"),
-        ).reset_index()
+        if user.role in {"admin", "academic_staff"}:
+            scored_df = _get_authorized_scored_master(data, engine, threshold, user)
+            if scored_df.empty:
+                st.info("No authorized student records available for cohort export.")
+            else:
+                risk_only = scored_df[scored_df["predicted_at_risk"] == 1].sort_values("predicted_risk_prob", ascending=False)
+                mod_summary = scored_df.groupby("code_module").agg(
+                    Students=("id_student", "count"),
+                    Mean_Score=("mean_assessment_score", "mean"),
+                    At_Risk_Count=("predicted_at_risk", "sum"),
+                ).reset_index()
 
-        st.download_button(
-            "Download Risk Report (Excel)",
-            data=generate_excel_bytes({"At_Risk_Students": risk_only, "Module_Summary": mod_summary}),
-            file_name="academic_risk_report.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        )
+                st.download_button(
+                    "Download Risk Report (Excel)",
+                    data=generate_excel_bytes(
+                        {"At_Risk_Students": risk_only, "Module_Summary": mod_summary},
+                        user=user,
+                        contains_student_pii=True,
+                    ),
+                    file_name="academic_risk_report.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
 
-        pdf_risk = generate_pdf_bytes(
-            title="SocioAcad-Net Cohort Risk & Performance Report",
-            subtitle=f"Total Students: {len(scored_df)} | Flagged At-Risk: {len(risk_only)}",
-            sections=[
-                ("Cohort Summary", [
-                    f"Average Assessment Score: {scored_df['mean_assessment_score'].mean():.2f}",
-                    f"Predicted Pass Rate: {(scored_df['predicted_at_risk'] == 0).mean()*100:.1f}%",
-                    f"Critical Risk (>=70%): {(scored_df['predicted_risk_prob'] >= 0.70).sum()} students",
-                ]),
-                ("Module Breakdown", [
-                    f"Module {r['code_module']}: {int(r['Students'])} students | Mean Score {r['Mean_Score']:.1f} | At-Risk {int(r['At_Risk_Count'])}"
-                    for _, r in mod_summary.iterrows()
-                ]),
-            ],
-        )
-        st.download_button("Download Cohort Performance & Risk PDF", data=pdf_risk, file_name="cohort_risk_report.pdf", mime="application/pdf")
+                pdf_risk = generate_pdf_bytes(
+                    title="SocioAcad-Net Cohort Risk & Performance Report",
+                    subtitle=f"Total Students: {len(scored_df)} | Flagged At-Risk: {len(risk_only)}",
+                    sections=[
+                        ("Cohort Summary", [
+                            f"Average Assessment Score: {scored_df['mean_assessment_score'].mean():.2f}",
+                            f"Predicted Pass Rate: {(scored_df['predicted_at_risk'] == 0).mean()*100:.1f}%",
+                            f"Critical Risk (>=70%): {(scored_df['predicted_risk_prob'] >= 0.70).sum()} students",
+                        ]),
+                        ("Module Breakdown", [
+                            f"Module {r['code_module']}: {int(r['Students'])} students | Mean Score {r['Mean_Score']:.1f} | At-Risk {int(r['At_Risk_Count'])}"
+                            for _, r in mod_summary.iterrows()
+                        ]),
+                    ],
+                    user=user,
+                    contains_student_pii=True,
+                )
+                st.download_button("Download Cohort Performance & Risk PDF", data=pdf_risk, file_name="cohort_risk_report.pdf", mime="application/pdf")
+        else:
+            st.info("Student-level cohort risk exports are restricted to Administrators and Academic Staff.")
 
     with r2:
         st.subheader("Model Evaluation Reports")
         if not comp_df.empty:
             st.download_button(
                 "Download Model Evaluation Report (Excel)",
-                data=generate_excel_bytes({"Model_Comparison": comp_df, "SHAP_Importance": data["shap_df"]}),
+                data=generate_excel_bytes(
+                    {"Model_Comparison": comp_df, "SHAP_Importance": data["shap_df"]},
+                    user=user,
+                    contains_student_pii=False,
+                ),
                 file_name="model_evaluation_report.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             )
@@ -916,6 +1033,8 @@ def render_reports(data: Dict[str, Any], engine: Optional[Dict[str, Any]], thres
                         for _, r in comp_df.head(5).iterrows()
                     ]),
                 ],
+                user=user,
+                contains_student_pii=False,
             )
             st.download_button("Download Model Evaluation PDF", data=pdf_eval, file_name="model_evaluation_report.pdf", mime="application/pdf")
 
@@ -923,7 +1042,12 @@ def render_reports(data: Dict[str, Any], engine: Optional[Dict[str, Any]], thres
 # ---------------------------------------------------------------------------
 # 12. DATA MANAGEMENT
 # ---------------------------------------------------------------------------
-def render_data_management(data: Dict[str, Any], engine: Optional[Dict[str, Any]]):
+def render_data_management(
+    data: Dict[str, Any],
+    engine: Optional[Dict[str, Any]],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("12. Data Management", current_user)
     render_page_header(
         "Data Management",
         "Dataset inventory, schema validation, missing/duplicate audit, and leakage-guard verification.",
@@ -941,7 +1065,7 @@ def render_data_management(data: Dict[str, Any], engine: Optional[Dict[str, Any]
             "Rows": len(df),
             "Columns": len(df.columns) if not df.empty else 0,
             "Missing_Values": int(df.isnull().sum().sum()) if not df.empty else 0,
-            "Leakage_Cols_Present": ", ".join([c for c in ["latent_risk"] if c in df.columns]) or "None (Clean)",
+            "Leakage_Cols_Present": ", ".join([c for c in ["latent_risk", "socioacad_risk_prob"] if c in df.columns]) or "None (Clean)",
         })
     st.dataframe(pd.DataFrame(inventory), use_container_width=True, hide_index=True)
 
@@ -953,7 +1077,11 @@ def render_data_management(data: Dict[str, Any], engine: Optional[Dict[str, Any]
 # ---------------------------------------------------------------------------
 # 13. SETTINGS
 # ---------------------------------------------------------------------------
-def render_settings(engine: Optional[Dict[str, Any]]):
+def render_settings(
+    engine: Optional[Dict[str, Any]],
+    current_user: Optional[AuthenticatedUser] = None,
+):
+    _require_section_access("13. Settings", current_user)
     render_page_header(
         "Settings",
         "Configure decision threshold, inspect active model version, and manage FastAPI endpoint settings.",

@@ -1,5 +1,6 @@
 import io
 import json
+import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -9,11 +10,17 @@ import streamlit as st
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
+from src.api.auth import AuthenticatedUser
+from src.dashboard.security import authorize_roles, filter_authorized_students
 from src.explain.alerting import generate_student_alert_summary
 from src.explain.shap_explainer import SocioAcadSHAPExplainer
 from src.features.pipeline import LEAKAGE_COLUMNS
 from src.features.preprocessor import engineer_multimodal_features
 from src.utils.model_registry import load_production_bundle
+
+security_logger = logging.getLogger("socioacad.security")
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+LEGACY_RISK_COLUMNS = ("latent_risk", "socioacad_risk_prob")
 
 
 @st.cache_data(ttl=300)
@@ -31,8 +38,8 @@ def load_all_datasets() -> Dict[str, Any]:
     attn_path = Path("models/tea/tea_attention_weights.csv")
 
     master_df = pd.read_csv(master_path) if master_path.exists() else pd.DataFrame()
-    if not master_df.empty and "latent_risk" in master_df.columns:
-        master_df = master_df.drop(columns=["latent_risk"])
+    if not master_df.empty:
+        master_df = master_df.drop(columns=list(LEGACY_RISK_COLUMNS), errors="ignore")
 
     weekly_df = pd.read_csv(weekly_path) if weekly_path.exists() else pd.DataFrame()
     posts_df = pd.read_csv(posts_path) if posts_path.exists() else pd.DataFrame()
@@ -163,19 +170,117 @@ def validate_batch_csv(df: pd.DataFrame) -> Tuple[bool, List[str]]:
     return len(errors) == 0, errors
 
 
-def generate_excel_bytes(sheets: Dict[str, pd.DataFrame]) -> bytes:
-    """Exports one or more DataFrames to an Excel (.xlsx) byte buffer."""
+def sanitize_spreadsheet_cell(val: Any) -> Any:
+    """Neutralizes spreadsheet formula-injection prefixes in untrusted text cells while preserving numbers."""
+    if isinstance(val, (bool, int, float, np.number, np.bool_)):
+        return val
+    try:
+        if pd.isna(val):
+            return val
+    except Exception:
+        pass
+    if isinstance(val, str):
+        stripped = val.lstrip()
+        if val.startswith(FORMULA_PREFIXES) or stripped.startswith(FORMULA_PREFIXES):
+            return f"'{val}"
+    return val
+
+
+def sanitize_dataframe_for_export(df: pd.DataFrame) -> pd.DataFrame:
+    """Strips legacy risk fields and neutralizes formula-injection prefixes in text cells and headers."""
+    safe_df = df.drop(columns=list(LEGACY_RISK_COLUMNS), errors="ignore").copy()
+    safe_df.columns = [sanitize_spreadsheet_cell(str(c)) for c in safe_df.columns]
+    for col in safe_df.columns:
+        if pd.api.types.is_object_dtype(safe_df[col]) or pd.api.types.is_string_dtype(safe_df[col]):
+            safe_df[col] = safe_df[col].map(sanitize_spreadsheet_cell)
+    return safe_df
+
+
+def get_legacy_archive_manifest(user: Optional[AuthenticatedUser]) -> Dict[str, Any]:
+    """Returns legacy archive provenance metadata for Administrators only."""
+    authorize_roles(user, {"admin"}, action="legacy archive inspection")
+    manifest_path = Path("data/archive/legacy_v1/PROVENANCE_MANIFEST.json")
+    if not manifest_path.exists():
+        return {}
+    return json.loads(manifest_path.read_text(encoding="utf-8"))
+
+
+def generate_csv_bytes(
+    df: pd.DataFrame,
+    user: Optional[AuthenticatedUser] = None,
+    contains_student_pii: bool = False,
+) -> bytes:
+    """Exports a DataFrame to sanitized UTF-8 CSV bytes with optional RBAC and student filtering."""
+    out_df = df
+    if contains_student_pii or user is not None:
+        if user is None:
+            raise PermissionError("Authentication is required to export data.")
+        if contains_student_pii:
+            authorize_roles(user, {"admin", "academic_staff"}, action="student CSV export")
+            out_df = filter_authorized_students(out_df, user)
+        security_logger.info(
+            "export_csv user=%s role=%s rows=%d pii=%s",
+            user.username,
+            user.role,
+            len(out_df),
+            contains_student_pii,
+        )
+    safe_df = sanitize_dataframe_for_export(out_df)
+    return safe_df.to_csv(index=False).encode("utf-8")
+
+
+def generate_excel_bytes(
+    sheets: Dict[str, pd.DataFrame],
+    user: Optional[AuthenticatedUser] = None,
+    contains_student_pii: bool = False,
+) -> bytes:
+    """Exports one or more DataFrames to an Excel (.xlsx) byte buffer with formula-injection protection."""
+    if contains_student_pii or user is not None:
+        if user is None:
+            raise PermissionError("Authentication is required to export Excel reports.")
+        if contains_student_pii:
+            authorize_roles(user, {"admin", "academic_staff"}, action="student Excel export")
+        security_logger.info(
+            "export_excel user=%s role=%s sheets=%d pii=%s",
+            user.username,
+            user.role,
+            len(sheets),
+            contains_student_pii,
+        )
+
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as writer:
         for sheet_name, df in sheets.items():
+            out_df = df
+            if contains_student_pii and user is not None and "id_student" in out_df.columns:
+                out_df = filter_authorized_students(out_df, user)
+            safe_df = sanitize_dataframe_for_export(out_df)
             safe_name = sheet_name[:31]
-            df.to_excel(writer, sheet_name=safe_name, index=False)
+            safe_df.to_excel(writer, sheet_name=safe_name, index=False)
     buf.seek(0)
     return buf.getvalue()
 
 
-def generate_pdf_bytes(title: str, subtitle: str, sections: List[Tuple[str, List[str]]]) -> bytes:
-    """Generates a clean academic report PDF using fpdf2."""
+def generate_pdf_bytes(
+    title: str,
+    subtitle: str,
+    sections: List[Tuple[str, List[str]]],
+    user: Optional[AuthenticatedUser] = None,
+    contains_student_pii: bool = False,
+) -> bytes:
+    """Generates a clean academic report PDF using fpdf2 with optional RBAC enforcement."""
+    if contains_student_pii or user is not None:
+        if user is None:
+            raise PermissionError("Authentication is required to export PDF reports.")
+        if contains_student_pii:
+            authorize_roles(user, {"admin", "academic_staff"}, action="student PDF export")
+        security_logger.info(
+            "export_pdf user=%s role=%s pii=%s",
+            user.username,
+            user.role,
+            contains_student_pii,
+        )
+
     pdf = FPDF()
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_page()

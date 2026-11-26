@@ -58,6 +58,13 @@ def test_streamlit_app_renders_all_13_sections():
     at = AppTest.from_file("src/dashboard/app.py", default_timeout=30)
     at.run()
     assert not at.exception
+    # Unauthenticated visitor sees login gate and zero navigation items
+    assert len(at.sidebar.radio) == 0
+
+    at.text_input[0].set_value("test_admin")
+    at.text_input[1].set_value("AdminPass!123")
+    at.button[0].click().run()
+    assert not at.exception
 
     nav_options = at.sidebar.radio[0].options
     assert len(nav_options) == 13

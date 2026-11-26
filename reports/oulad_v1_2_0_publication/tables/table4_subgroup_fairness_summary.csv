@@ -1,0 +1,7 @@
+protected_attribute,subgroups,min_subgroup_n,total_rows,max_tpr_gap,max_fpr_gap,max_demographic_parity_gap
+age_band,3,40,5305,0.085008,0.102394,0.092109
+disability,2,527,5305,0.029152,0.083443,0.113392
+gender,2,2393,5305,0.087503,0.008678,0.041017
+highest_education,5,49,5305,0.219902,0.189471,0.188828
+imd_band,11,227,5305,0.079058,0.110896,0.189283
+region,13,232,5305,0.131167,0.144348,0.134246

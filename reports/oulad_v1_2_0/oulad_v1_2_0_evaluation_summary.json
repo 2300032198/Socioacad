@@ -1,0 +1,952 @@
+{
+  "horizons": {
+    "T28": {
+      "best_model": "catboost",
+      "cutoff_day": 28,
+      "pre_cutoff_withdrawal_sensitivity": {
+        "combined_holdout_plus_pre_metrics": {
+          "balanced_accuracy": 0.755032,
+          "brier": 0.108972,
+          "ece": 0.046637,
+          "f1": 0.883084,
+          "n": 10563,
+          "positive_rate": 0.7087,
+          "pr_auc": 0.966154,
+          "roc_auc": 0.91641
+        },
+        "pre_cutoff_at_risk_rate": 1.0,
+        "pre_cutoff_flagged_rate": 0.985955,
+        "pre_cutoff_mean_risk_prob": 0.901709,
+        "pre_cutoff_rows": 5055
+      },
+      "track_a_cv_candidates": {
+        "catboost": {
+          "balanced_accuracy": 0.703729,
+          "brier": 0.186088,
+          "ece": 0.009847,
+          "f1": 0.646054,
+          "n": 22030,
+          "positive_rate": 0.441307,
+          "pr_auc": 0.758527,
+          "roc_auc": 0.781553
+        },
+        "lightgbm": {
+          "balanced_accuracy": 0.704148,
+          "brier": 0.187582,
+          "ece": 0.012631,
+          "f1": 0.64986,
+          "n": 22030,
+          "positive_rate": 0.441307,
+          "pr_auc": 0.755973,
+          "roc_auc": 0.777472
+        },
+        "logistic_regression": {
+          "balanced_accuracy": 0.688863,
+          "brier": 0.192489,
+          "ece": 0.009962,
+          "f1": 0.623772,
+          "n": 22030,
+          "positive_rate": 0.441307,
+          "pr_auc": 0.739298,
+          "roc_auc": 0.765666
+        },
+        "xgboost": {
+          "balanced_accuracy": 0.704755,
+          "brier": 0.186365,
+          "ece": 0.009799,
+          "f1": 0.649842,
+          "n": 22030,
+          "positive_rate": 0.441307,
+          "pr_auc": 0.759042,
+          "roc_auc": 0.780261
+        }
+      },
+      "track_a_holdout": {
+        "calibration_method": "isotonic",
+        "disaggregated_outcomes": {
+          "Distinction": {
+            "count": 614,
+            "flagged_rate": 0.216612,
+            "mean_risk_prob": 0.238845
+          },
+          "Fail": {
+            "count": 1411,
+            "flagged_rate": 0.804394,
+            "mean_risk_prob": 0.580895
+          },
+          "Pass": {
+            "count": 2463,
+            "flagged_rate": 0.465286,
+            "mean_risk_prob": 0.351519
+          },
+          "Withdrawn": {
+            "count": 1020,
+            "flagged_rate": 0.795098,
+            "mean_risk_prob": 0.591325
+          }
+        },
+        "metrics_with_95_ci": {
+          "balanced_accuracy": {
+            "ci_high": 0.703864,
+            "ci_low": 0.681036,
+            "point": 0.692415
+          },
+          "brier": {
+            "ci_high": 0.187476,
+            "ci_low": 0.177484,
+            "point": 0.182388
+          },
+          "f1": {
+            "ci_high": 0.701498,
+            "ci_low": 0.675217,
+            "point": 0.688119
+          },
+          "pr_auc": {
+            "ci_high": 0.780705,
+            "ci_low": 0.748887,
+            "point": 0.764568
+          },
+          "roc_auc": {
+            "ci_high": 0.800317,
+            "ci_low": 0.775946,
+            "point": 0.787887
+          }
+        },
+        "threshold": 0.34
+      },
+      "track_b_chronological": {
+        "model": "catboost",
+        "test_disjoint": {
+          "balanced_accuracy": 0.654073,
+          "bootstrap_95_ci": {
+            "balanced_accuracy": {
+              "ci_high": 0.665132,
+              "ci_low": 0.644773,
+              "point": 0.654073
+            },
+            "brier": {
+              "ci_high": 0.208022,
+              "ci_low": 0.199424,
+              "point": 0.203953
+            },
+            "f1": {
+              "ci_high": 0.631204,
+              "ci_low": 0.605127,
+              "point": 0.616818
+            },
+            "pr_auc": {
+              "ci_high": 0.642406,
+              "ci_low": 0.606599,
+              "point": 0.624075
+            },
+            "roc_auc": {
+              "ci_high": 0.743449,
+              "ci_low": 0.720923,
+              "point": 0.731848
+            }
+          },
+          "brier": 0.203953,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.693948,
+            "brier": 0.19367,
+            "ece": 0.059235,
+            "f1": 0.714996,
+            "n": 1280,
+            "positive_rate": 0.473438,
+            "pr_auc": 0.756249,
+            "roc_auc": 0.787779
+          },
+          "ece": 0.053237,
+          "f1": 0.616818,
+          "known_modules": {
+            "balanced_accuracy": 0.646119,
+            "brier": 0.205932,
+            "ece": 0.072515,
+            "f1": 0.595334,
+            "n": 6651,
+            "positive_rate": 0.366261,
+            "pr_auc": 0.608146,
+            "roc_auc": 0.724987
+          },
+          "n": 7931,
+          "positive_rate": 0.383558,
+          "pr_auc": 0.624075,
+          "roc_auc": 0.731848
+        },
+        "test_disjoint_disaggregated": {
+          "Distinction": {
+            "count": 1063,
+            "flagged_rate": 0.296331,
+            "mean_risk_prob": 0.283047
+          },
+          "Fail": {
+            "count": 1623,
+            "flagged_rate": 0.797905,
+            "mean_risk_prob": 0.549089
+          },
+          "Pass": {
+            "count": 3826,
+            "flagged_rate": 0.539205,
+            "mean_risk_prob": 0.388217
+          },
+          "Withdrawn": {
+            "count": 1419,
+            "flagged_rate": 0.790698,
+            "mean_risk_prob": 0.554512
+          }
+        },
+        "test_full": {
+          "balanced_accuracy": 0.658535,
+          "bootstrap_95_ci": {
+            "balanced_accuracy": {
+              "ci_high": 0.66701,
+              "ci_low": 0.648842,
+              "point": 0.658535
+            },
+            "brier": {
+              "ci_high": 0.207051,
+              "ci_low": 0.199232,
+              "point": 0.203156
+            },
+            "f1": {
+              "ci_high": 0.651875,
+              "ci_low": 0.630463,
+              "point": 0.642115
+            },
+            "pr_auc": {
+              "ci_high": 0.66618,
+              "ci_low": 0.637334,
+              "point": 0.652924
+            },
+            "roc_auc": {
+              "ci_high": 0.75036,
+              "ci_low": 0.730178,
+              "point": 0.740228
+            }
+          },
+          "brier": 0.203156,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.692926,
+            "brier": 0.193681,
+            "ece": 0.061248,
+            "f1": 0.733047,
+            "n": 2021,
+            "positive_rate": 0.497773,
+            "pr_auc": 0.772215,
+            "roc_auc": 0.791249
+          },
+          "ece": 0.041778,
+          "f1": 0.642115,
+          "known_modules": {
+            "balanced_accuracy": 0.64829,
+            "brier": 0.205817,
+            "ece": 0.068372,
+            "f1": 0.612693,
+            "n": 7195,
+            "positive_rate": 0.382627,
+            "pr_auc": 0.631441,
+            "roc_auc": 0.731238
+          },
+          "n": 9216,
+          "positive_rate": 0.407878,
+          "pr_auc": 0.652924,
+          "roc_auc": 0.740228
+        },
+        "threshold": 0.33,
+        "val_disjoint": {
+          "balanced_accuracy": 0.625626,
+          "brier": 0.199337,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.634546,
+            "brier": 0.183767,
+            "ece": 0.066391,
+            "f1": 0.757162,
+            "n": 1064,
+            "positive_rate": 0.548872,
+            "pr_auc": 0.821229,
+            "roc_auc": 0.804973
+          },
+          "ece": 0.054731,
+          "f1": 0.677847,
+          "known_modules": {
+            "balanced_accuracy": 0.621006,
+            "brier": 0.202811,
+            "ece": 0.05836,
+            "f1": 0.657194,
+            "n": 4768,
+            "positive_rate": 0.447567,
+            "pr_auc": 0.721426,
+            "roc_auc": 0.745351
+          },
+          "n": 5832,
+          "positive_rate": 0.466049,
+          "pr_auc": 0.746,
+          "roc_auc": 0.76023
+        },
+        "val_full": {
+          "balanced_accuracy": 0.626567,
+          "brier": 0.196752,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.629583,
+            "brier": 0.181672,
+            "ece": 0.069187,
+            "f1": 0.761586,
+            "n": 1498,
+            "positive_rate": 0.55741,
+            "pr_auc": 0.828739,
+            "roc_auc": 0.810333
+          },
+          "ece": 0.051817,
+          "f1": 0.694659,
+          "known_modules": {
+            "balanced_accuracy": 0.622532,
+            "brier": 0.201256,
+            "ece": 0.05314,
+            "f1": 0.671514,
+            "n": 5015,
+            "positive_rate": 0.462612,
+            "pr_auc": 0.737412,
+            "roc_auc": 0.751689
+          },
+          "n": 6513,
+          "positive_rate": 0.484416,
+          "pr_auc": 0.765294,
+          "roc_auc": 0.769314
+        }
+      }
+    },
+    "T56": {
+      "best_model": "catboost",
+      "cutoff_day": 56,
+      "pre_cutoff_withdrawal_sensitivity": {
+        "combined_holdout_plus_pre_metrics": {
+          "balanced_accuracy": 0.821453,
+          "brier": 0.083939,
+          "ece": 0.024729,
+          "f1": 0.914502,
+          "n": 11376,
+          "positive_rate": 0.729518,
+          "pr_auc": 0.980304,
+          "roc_auc": 0.946516
+        },
+        "pre_cutoff_at_risk_rate": 1.0,
+        "pre_cutoff_flagged_rate": 0.992917,
+        "pre_cutoff_mean_risk_prob": 0.952879,
+        "pre_cutoff_rows": 6071
+      },
+      "track_a_cv_candidates": {
+        "catboost": {
+          "balanced_accuracy": 0.746695,
+          "brier": 0.160423,
+          "ece": 0.00526,
+          "f1": 0.693315,
+          "n": 21217,
+          "positive_rate": 0.419899,
+          "pr_auc": 0.811015,
+          "roc_auc": 0.831557
+        },
+        "lightgbm": {
+          "balanced_accuracy": 0.745918,
+          "brier": 0.161676,
+          "ece": 0.012893,
+          "f1": 0.692887,
+          "n": 21217,
+          "positive_rate": 0.419899,
+          "pr_auc": 0.808961,
+          "roc_auc": 0.828224
+        },
+        "logistic_regression": {
+          "balanced_accuracy": 0.735061,
+          "brier": 0.166259,
+          "ece": 0.008075,
+          "f1": 0.674884,
+          "n": 21217,
+          "positive_rate": 0.419899,
+          "pr_auc": 0.794263,
+          "roc_auc": 0.820124
+        },
+        "xgboost": {
+          "balanced_accuracy": 0.747396,
+          "brier": 0.160644,
+          "ece": 0.009865,
+          "f1": 0.694008,
+          "n": 21217,
+          "positive_rate": 0.419899,
+          "pr_auc": 0.810856,
+          "roc_auc": 0.830606
+        }
+      },
+      "track_a_holdout": {
+        "calibration_method": "isotonic",
+        "disaggregated_outcomes": {
+          "Distinction": {
+            "count": 620,
+            "flagged_rate": 0.087097,
+            "mean_risk_prob": 0.170942
+          },
+          "Fail": {
+            "count": 1399,
+            "flagged_rate": 0.783417,
+            "mean_risk_prob": 0.630034
+          },
+          "Pass": {
+            "count": 2457,
+            "flagged_rate": 0.341473,
+            "mean_risk_prob": 0.30505
+          },
+          "Withdrawn": {
+            "count": 829,
+            "flagged_rate": 0.747889,
+            "mean_risk_prob": 0.605743
+          }
+        },
+        "metrics_with_95_ci": {
+          "balanced_accuracy": {
+            "ci_high": 0.751344,
+            "ci_low": 0.728331,
+            "point": 0.73999
+          },
+          "brier": {
+            "ci_high": 0.16711,
+            "ci_low": 0.156309,
+            "point": 0.161609
+          },
+          "f1": {
+            "ci_high": 0.722733,
+            "ci_low": 0.696167,
+            "point": 0.709531
+          },
+          "pr_auc": {
+            "ci_high": 0.815457,
+            "ci_low": 0.786311,
+            "point": 0.800634
+          },
+          "roc_auc": {
+            "ci_high": 0.839344,
+            "ci_low": 0.818026,
+            "point": 0.829263
+          }
+        },
+        "threshold": 0.36
+      },
+      "track_b_chronological": {
+        "model": "catboost",
+        "test_disjoint": {
+          "balanced_accuracy": 0.719521,
+          "bootstrap_95_ci": {
+            "balanced_accuracy": {
+              "ci_high": 0.729438,
+              "ci_low": 0.709817,
+              "point": 0.719521
+            },
+            "brier": {
+              "ci_high": 0.177291,
+              "ci_low": 0.168636,
+              "point": 0.172849
+            },
+            "f1": {
+              "ci_high": 0.667288,
+              "ci_low": 0.639214,
+              "point": 0.653672
+            },
+            "pr_auc": {
+              "ci_high": 0.732955,
+              "ci_low": 0.704018,
+              "point": 0.720026
+            },
+            "roc_auc": {
+              "ci_high": 0.807994,
+              "ci_low": 0.789254,
+              "point": 0.799205
+            }
+          },
+          "brier": 0.172849,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.722925,
+            "brier": 0.172577,
+            "ece": 0.065326,
+            "f1": 0.717619,
+            "n": 1206,
+            "positive_rate": 0.440299,
+            "pr_auc": 0.790283,
+            "roc_auc": 0.822323
+          },
+          "ece": 0.051676,
+          "f1": 0.653672,
+          "known_modules": {
+            "balanced_accuracy": 0.715591,
+            "brier": 0.1729,
+            "ece": 0.051104,
+            "f1": 0.638298,
+            "n": 6493,
+            "positive_rate": 0.349299,
+            "pr_auc": 0.701748,
+            "roc_auc": 0.793466
+          },
+          "n": 7699,
+          "positive_rate": 0.363554,
+          "pr_auc": 0.720026,
+          "roc_auc": 0.799205
+        },
+        "test_disjoint_disaggregated": {
+          "Distinction": {
+            "count": 1065,
+            "flagged_rate": 0.181221,
+            "mean_risk_prob": 0.221069
+          },
+          "Fail": {
+            "count": 1636,
+            "flagged_rate": 0.757946,
+            "mean_risk_prob": 0.6006
+          },
+          "Pass": {
+            "count": 3835,
+            "flagged_rate": 0.345502,
+            "mean_risk_prob": 0.332317
+          },
+          "Withdrawn": {
+            "count": 1163,
+            "flagged_rate": 0.736028,
+            "mean_risk_prob": 0.605674
+          }
+        },
+        "test_full": {
+          "balanced_accuracy": 0.722334,
+          "bootstrap_95_ci": {
+            "balanced_accuracy": {
+              "ci_high": 0.732305,
+              "ci_low": 0.712116,
+              "point": 0.722334
+            },
+            "brier": {
+              "ci_high": 0.178169,
+              "ci_low": 0.169289,
+              "point": 0.173509
+            },
+            "f1": {
+              "ci_high": 0.68392,
+              "ci_low": 0.660537,
+              "point": 0.673038
+            },
+            "pr_auc": {
+              "ci_high": 0.757101,
+              "ci_low": 0.728529,
+              "point": 0.742436
+            },
+            "roc_auc": {
+              "ci_high": 0.814037,
+              "ci_low": 0.794746,
+              "point": 0.804645
+            }
+          },
+          "brier": 0.173509,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.713696,
+            "brier": 0.17314,
+            "ece": 0.058665,
+            "f1": 0.725037,
+            "n": 1880,
+            "positive_rate": 0.460106,
+            "pr_auc": 0.804265,
+            "roc_auc": 0.822964
+          },
+          "ece": 0.048411,
+          "f1": 0.673038,
+          "known_modules": {
+            "balanced_accuracy": 0.719902,
+            "brier": 0.173608,
+            "ece": 0.046861,
+            "f1": 0.654858,
+            "n": 6999,
+            "positive_rate": 0.365338,
+            "pr_auc": 0.718737,
+            "roc_auc": 0.797554
+          },
+          "n": 8879,
+          "positive_rate": 0.385404,
+          "pr_auc": 0.742436,
+          "roc_auc": 0.804645
+        },
+        "threshold": 0.34,
+        "val_disjoint": {
+          "balanced_accuracy": 0.720403,
+          "brier": 0.174152,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.687292,
+            "brier": 0.179168,
+            "ece": 0.095103,
+            "f1": 0.750825,
+            "n": 980,
+            "positive_rate": 0.510204,
+            "pr_auc": 0.838724,
+            "roc_auc": 0.828744
+          },
+          "ece": 0.027897,
+          "f1": 0.706912,
+          "known_modules": {
+            "balanced_accuracy": 0.72178,
+            "brier": 0.173096,
+            "ece": 0.021797,
+            "f1": 0.694451,
+            "n": 4654,
+            "positive_rate": 0.431887,
+            "pr_auc": 0.782423,
+            "roc_auc": 0.806965
+          },
+          "n": 5634,
+          "positive_rate": 0.445509,
+          "pr_auc": 0.792519,
+          "roc_auc": 0.81004
+        },
+        "val_full": {
+          "balanced_accuracy": 0.72127,
+          "brier": 0.172242,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.688205,
+            "brier": 0.17262,
+            "ece": 0.105114,
+            "f1": 0.755294,
+            "n": 1359,
+            "positive_rate": 0.512141,
+            "pr_auc": 0.860533,
+            "roc_auc": 0.847912
+          },
+          "ece": 0.031666,
+          "f1": 0.719276,
+          "known_modules": {
+            "balanced_accuracy": 0.724477,
+            "brier": 0.172136,
+            "ece": 0.021111,
+            "f1": 0.705959,
+            "n": 4854,
+            "positive_rate": 0.444788,
+            "pr_auc": 0.794526,
+            "roc_auc": 0.811779
+          },
+          "n": 6213,
+          "positive_rate": 0.45952,
+          "pr_auc": 0.80847,
+          "roc_auc": 0.81676
+        }
+      }
+    },
+    "T84": {
+      "best_model": "catboost",
+      "cutoff_day": 84,
+      "pre_cutoff_withdrawal_sensitivity": {
+        "combined_holdout_plus_pre_metrics": {
+          "balanced_accuracy": 0.855314,
+          "brier": 0.072816,
+          "ece": 0.026844,
+          "f1": 0.93047,
+          "n": 12014,
+          "positive_rate": 0.743882,
+          "pr_auc": 0.985602,
+          "roc_auc": 0.958226
+        },
+        "pre_cutoff_at_risk_rate": 1.0,
+        "pre_cutoff_flagged_rate": 0.986752,
+        "pre_cutoff_mean_risk_prob": 0.95369,
+        "pre_cutoff_rows": 6869
+      },
+      "track_a_cv_candidates": {
+        "catboost": {
+          "balanced_accuracy": 0.763544,
+          "brier": 0.145931,
+          "ece": 0.007831,
+          "f1": 0.708044,
+          "n": 20579,
+          "positive_rate": 0.401915,
+          "pr_auc": 0.831155,
+          "roc_auc": 0.855714
+        },
+        "lightgbm": {
+          "balanced_accuracy": 0.762999,
+          "brier": 0.147605,
+          "ece": 0.015801,
+          "f1": 0.707952,
+          "n": 20579,
+          "positive_rate": 0.401915,
+          "pr_auc": 0.828556,
+          "roc_auc": 0.852424
+        },
+        "logistic_regression": {
+          "balanced_accuracy": 0.749529,
+          "brier": 0.152789,
+          "ece": 0.007898,
+          "f1": 0.688956,
+          "n": 20579,
+          "positive_rate": 0.401915,
+          "pr_auc": 0.814379,
+          "roc_auc": 0.843529
+        },
+        "xgboost": {
+          "balanced_accuracy": 0.762579,
+          "brier": 0.146326,
+          "ece": 0.009124,
+          "f1": 0.707259,
+          "n": 20579,
+          "positive_rate": 0.401915,
+          "pr_auc": 0.830702,
+          "roc_auc": 0.854917
+        }
+      },
+      "track_a_holdout": {
+        "calibration_method": "isotonic",
+        "disaggregated_outcomes": {
+          "Distinction": {
+            "count": 591,
+            "flagged_rate": 0.045685,
+            "mean_risk_prob": 0.127167
+          },
+          "Fail": {
+            "count": 1400,
+            "flagged_rate": 0.794286,
+            "mean_risk_prob": 0.645251
+          },
+          "Pass": {
+            "count": 2486,
+            "flagged_rate": 0.270716,
+            "mean_risk_prob": 0.270734
+          },
+          "Withdrawn": {
+            "count": 668,
+            "flagged_rate": 0.739521,
+            "mean_risk_prob": 0.616841
+          }
+        },
+        "metrics_with_95_ci": {
+          "balanced_accuracy": {
+            "ci_high": 0.786473,
+            "ci_low": 0.761909,
+            "point": 0.774551
+          },
+          "brier": {
+            "ci_high": 0.151907,
+            "ci_low": 0.141032,
+            "point": 0.146417
+          },
+          "f1": {
+            "ci_high": 0.749616,
+            "ci_low": 0.719357,
+            "point": 0.734339
+          },
+          "pr_auc": {
+            "ci_high": 0.836583,
+            "ci_low": 0.80841,
+            "point": 0.822692
+          },
+          "roc_auc": {
+            "ci_high": 0.863306,
+            "ci_low": 0.842871,
+            "point": 0.853999
+          }
+        },
+        "threshold": 0.35
+      },
+      "track_b_chronological": {
+        "model": "catboost",
+        "test_disjoint": {
+          "balanced_accuracy": 0.729308,
+          "bootstrap_95_ci": {
+            "balanced_accuracy": {
+              "ci_high": 0.739793,
+              "ci_low": 0.719083,
+              "point": 0.729308
+            },
+            "brier": {
+              "ci_high": 0.170408,
+              "ci_low": 0.161178,
+              "point": 0.165641
+            },
+            "f1": {
+              "ci_high": 0.664953,
+              "ci_low": 0.637608,
+              "point": 0.651155
+            },
+            "pr_auc": {
+              "ci_high": 0.738692,
+              "ci_low": 0.707087,
+              "point": 0.722953
+            },
+            "roc_auc": {
+              "ci_high": 0.822656,
+              "ci_low": 0.802608,
+              "point": 0.812429
+            }
+          },
+          "brier": 0.165641,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.735846,
+            "brier": 0.157866,
+            "ece": 0.056904,
+            "f1": 0.70478,
+            "n": 1153,
+            "positive_rate": 0.413703,
+            "pr_auc": 0.803862,
+            "roc_auc": 0.839488
+          },
+          "ece": 0.063075,
+          "f1": 0.651155,
+          "known_modules": {
+            "balanced_accuracy": 0.727975,
+            "brier": 0.167057,
+            "ece": 0.069615,
+            "f1": 0.63989,
+            "n": 6329,
+            "positive_rate": 0.330068,
+            "pr_auc": 0.707272,
+            "roc_auc": 0.807458
+          },
+          "n": 7482,
+          "positive_rate": 0.342956,
+          "pr_auc": 0.722953,
+          "roc_auc": 0.812429
+        },
+        "test_disjoint_disaggregated": {
+          "Distinction": {
+            "count": 1066,
+            "flagged_rate": 0.143527,
+            "mean_risk_prob": 0.193282
+          },
+          "Fail": {
+            "count": 1646,
+            "flagged_rate": 0.803159,
+            "mean_risk_prob": 0.629937
+          },
+          "Pass": {
+            "count": 3850,
+            "flagged_rate": 0.37039,
+            "mean_risk_prob": 0.323129
+          },
+          "Withdrawn": {
+            "count": 920,
+            "flagged_rate": 0.738043,
+            "mean_risk_prob": 0.598876
+          }
+        },
+        "test_full": {
+          "balanced_accuracy": 0.731414,
+          "bootstrap_95_ci": {
+            "balanced_accuracy": {
+              "ci_high": 0.740397,
+              "ci_low": 0.721777,
+              "point": 0.731414
+            },
+            "brier": {
+              "ci_high": 0.170243,
+              "ci_low": 0.161396,
+              "point": 0.166089
+            },
+            "f1": {
+              "ci_high": 0.681959,
+              "ci_low": 0.656282,
+              "point": 0.668826
+            },
+            "pr_auc": {
+              "ci_high": 0.757819,
+              "ci_low": 0.728225,
+              "point": 0.742866
+            },
+            "roc_auc": {
+              "ci_high": 0.827164,
+              "ci_low": 0.809575,
+              "point": 0.817742
+            }
+          },
+          "brier": 0.166089,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.73688,
+            "brier": 0.158429,
+            "ece": 0.042558,
+            "f1": 0.718334,
+            "n": 1781,
+            "positive_rate": 0.430095,
+            "pr_auc": 0.8153,
+            "roc_auc": 0.841408
+          },
+          "ece": 0.058577,
+          "f1": 0.668826,
+          "known_modules": {
+            "balanced_accuracy": 0.72947,
+            "brier": 0.168099,
+            "ece": 0.066042,
+            "f1": 0.653758,
+            "n": 6787,
+            "positive_rate": 0.345513,
+            "pr_auc": 0.721136,
+            "roc_auc": 0.81099
+          },
+          "n": 8568,
+          "positive_rate": 0.363095,
+          "pr_auc": 0.742866,
+          "roc_auc": 0.817742
+        },
+        "threshold": 0.33,
+        "val_disjoint": {
+          "balanced_accuracy": 0.748979,
+          "brier": 0.1506,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.685322,
+            "brier": 0.162811,
+            "ece": 0.116192,
+            "f1": 0.742515,
+            "n": 942,
+            "positive_rate": 0.490446,
+            "pr_auc": 0.876424,
+            "roc_auc": 0.869805
+          },
+          "ece": 0.038592,
+          "f1": 0.731107,
+          "known_modules": {
+            "balanced_accuracy": 0.757039,
+            "brier": 0.148079,
+            "ece": 0.026468,
+            "f1": 0.727924,
+            "n": 4561,
+            "positive_rate": 0.41811,
+            "pr_auc": 0.830832,
+            "roc_auc": 0.852453
+          },
+          "n": 5503,
+          "positive_rate": 0.430492,
+          "pr_auc": 0.837468,
+          "roc_auc": 0.853527
+        },
+        "val_full": {
+          "balanced_accuracy": 0.746358,
+          "brier": 0.151111,
+          "ccc_cold_start": {
+            "balanced_accuracy": 0.6844,
+            "brier": 0.162979,
+            "ece": 0.129209,
+            "f1": 0.742434,
+            "n": 1299,
+            "positive_rate": 0.489607,
+            "pr_auc": 0.8857,
+            "roc_auc": 0.877421
+          },
+          "ece": 0.044095,
+          "f1": 0.737691,
+          "known_modules": {
+            "balanced_accuracy": 0.758082,
+            "brier": 0.147847,
+            "ece": 0.02491,
+            "f1": 0.735968,
+            "n": 4723,
+            "positive_rate": 0.429388,
+            "pr_auc": 0.837963,
+            "roc_auc": 0.855246
+          },
+          "n": 6022,
+          "positive_rate": 0.442378,
+          "pr_auc": 0.845291,
+          "roc_auc": 0.856037
+        }
+      }
+    }
+  },
+  "phase": "7.5.4-S4",
+  "primary_horizon": 56,
+  "release_version": "v1.2.0"
+}

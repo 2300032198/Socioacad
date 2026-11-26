@@ -97,7 +97,19 @@ class StudentFeaturePayload(BaseModel):
 
 
 class BatchPredictionRequest(BaseModel):
-    students: List[StudentFeaturePayload]
+    students: List[StudentFeaturePayload] = Field(..., min_length=1, max_length=500)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(..., min_length=1, max_length=128)
+    password: str = Field(..., min_length=1, max_length=256)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    role: str
+    expires_in_seconds: int
 
 
 class PredictionResponse(BaseModel):

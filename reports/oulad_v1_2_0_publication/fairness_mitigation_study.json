@@ -1,0 +1,914 @@
+{
+  "feature_partition_counts": {
+    "academic_enrollment": 17,
+    "course_module_ohe": 7,
+    "vle_behavioral": 25
+  },
+  "focus_attributes": {
+    "highest_education": {
+      "subgroup_count": 5,
+      "subgroups": {
+        "A Level or Equivalent": {
+          "academic_mean_abs_shap_sum": 1.534075,
+          "academic_shap_share": 0.4891,
+          "flagged_ci_95": [
+            0.439753,
+            0.47775
+          ],
+          "flagged_rate": 0.456569,
+          "fpr": 0.280798,
+          "fpr_ci_95": [
+            0.260761,
+            0.305465
+          ],
+          "mean_assessment_score": 68.7196,
+          "mean_total_vle_clicks": 561.78,
+          "module_mean_abs_shap_sum": 0.564899,
+          "n": 2291,
+          "positive_rate": 0.365779,
+          "roc_auc": 0.829951,
+          "tpr": 0.761337,
+          "tpr_ci_95": [
+            0.728402,
+            0.787643
+          ],
+          "vle_mean_abs_shap_sum": 1.037555,
+          "vle_shap_share": 0.330797
+        },
+        "HE Qualification": {
+          "academic_mean_abs_shap_sum": 1.540974,
+          "academic_shap_share": 0.493676,
+          "flagged_ci_95": [
+            0.391246,
+            0.458901
+          ],
+          "flagged_rate": 0.426557,
+          "fpr": 0.260105,
+          "fpr_ci_95": [
+            0.224073,
+            0.296153
+          ],
+          "mean_assessment_score": 72.9936,
+          "mean_total_vle_clicks": 668.42,
+          "module_mean_abs_shap_sum": 0.524972,
+          "n": 851,
+          "positive_rate": 0.331375,
+          "roc_auc": 0.82826,
+          "tpr": 0.762411,
+          "tpr_ci_95": [
+            0.711573,
+            0.806336
+          ],
+          "vle_mean_abs_shap_sum": 1.055482,
+          "vle_shap_share": 0.338141
+        },
+        "Lower Than A Level": {
+          "academic_mean_abs_shap_sum": 1.585929,
+          "academic_shap_share": 0.48085,
+          "flagged_ci_95": [
+            0.534639,
+            0.576649
+          ],
+          "flagged_rate": 0.556256,
+          "fpr": 0.322804,
+          "fpr_ci_95": [
+            0.294276,
+            0.347792
+          ],
+          "mean_assessment_score": 59.5303,
+          "mean_total_vle_clicks": 539.99,
+          "module_mean_abs_shap_sum": 0.640758,
+          "n": 2062,
+          "positive_rate": 0.508729,
+          "roc_auc": 0.822902,
+          "tpr": 0.781697,
+          "tpr_ci_95": [
+            0.750471,
+            0.807882
+          ],
+          "vle_mean_abs_shap_sum": 1.071488,
+          "vle_shap_share": 0.324873
+        },
+        "No Formal quals": {
+          "academic_mean_abs_shap_sum": 1.763227,
+          "academic_shap_share": 0.479498,
+          "flagged_ci_95": [
+            0.480769,
+            0.75
+          ],
+          "flagged_rate": 0.615385,
+          "fpr": 0.133333,
+          "fpr_ci_95": [
+            0.0,
+            0.343627
+          ],
+          "mean_assessment_score": 43.3266,
+          "mean_total_vle_clicks": 424.83,
+          "module_mean_abs_shap_sum": 0.74943,
+          "n": 52,
+          "positive_rate": 0.711538,
+          "roc_auc": 0.876577,
+          "tpr": 0.810811,
+          "tpr_ci_95": [
+            0.652457,
+            0.911133
+          ],
+          "vle_mean_abs_shap_sum": 1.164577,
+          "vle_shap_share": 0.316699
+        },
+        "Post Graduate Qualification": {
+          "academic_mean_abs_shap_sum": 1.597799,
+          "academic_shap_share": 0.506364,
+          "flagged_ci_95": [
+            0.285714,
+            0.571429
+          ],
+          "flagged_rate": 0.428571,
+          "fpr": 0.296296,
+          "fpr_ci_95": [
+            0.112619,
+            0.462981
+          ],
+          "mean_assessment_score": 80.4061,
+          "mean_total_vle_clicks": 631.41,
+          "module_mean_abs_shap_sum": 0.480055,
+          "n": 49,
+          "positive_rate": 0.44898,
+          "roc_auc": 0.762626,
+          "tpr": 0.590909,
+          "tpr_ci_95": [
+            0.395435,
+            0.796724
+          ],
+          "vle_mean_abs_shap_sum": 1.077584,
+          "vle_shap_share": 0.341501
+        }
+      }
+    },
+    "imd_band": {
+      "subgroup_count": 11,
+      "subgroups": {
+        "0-10%": {
+          "academic_mean_abs_shap_sum": 1.626614,
+          "academic_shap_share": 0.485677,
+          "flagged_ci_95": [
+            0.543726,
+            0.629278
+          ],
+          "flagged_rate": 0.587452,
+          "fpr": 0.328889,
+          "fpr_ci_95": [
+            0.263922,
+            0.389462
+          ],
+          "mean_assessment_score": 58.0248,
+          "mean_total_vle_clicks": 512.62,
+          "module_mean_abs_shap_sum": 0.64008,
+          "n": 526,
+          "positive_rate": 0.572243,
+          "roc_auc": 0.821299,
+          "tpr": 0.780731,
+          "tpr_ci_95": [
+            0.73792,
+            0.821548
+          ],
+          "vle_mean_abs_shap_sum": 1.082475,
+          "vle_shap_share": 0.323207
+        },
+        "10-20": {
+          "academic_mean_abs_shap_sum": 1.570173,
+          "academic_shap_share": 0.479806,
+          "flagged_ci_95": [
+            0.501843,
+            0.581333
+          ],
+          "flagged_rate": 0.546314,
+          "fpr": 0.318021,
+          "fpr_ci_95": [
+            0.263331,
+            0.366068
+          ],
+          "mean_assessment_score": 61.1872,
+          "mean_total_vle_clicks": 530.33,
+          "module_mean_abs_shap_sum": 0.631515,
+          "n": 529,
+          "positive_rate": 0.465028,
+          "roc_auc": 0.843467,
+          "tpr": 0.808943,
+          "tpr_ci_95": [
+            0.763153,
+            0.853429
+          ],
+          "vle_mean_abs_shap_sum": 1.070826,
+          "vle_shap_share": 0.327218
+        },
+        "20-30%": {
+          "academic_mean_abs_shap_sum": 1.595638,
+          "academic_shap_share": 0.486705,
+          "flagged_ci_95": [
+            0.489594,
+            0.567401
+          ],
+          "flagged_rate": 0.52677,
+          "fpr": 0.305921,
+          "fpr_ci_95": [
+            0.255519,
+            0.367568
+          ],
+          "mean_assessment_score": 62.125,
+          "mean_total_vle_clicks": 499.68,
+          "module_mean_abs_shap_sum": 0.59957,
+          "n": 579,
+          "positive_rate": 0.474957,
+          "roc_auc": 0.829187,
+          "tpr": 0.770909,
+          "tpr_ci_95": [
+            0.723022,
+            0.813565
+          ],
+          "vle_mean_abs_shap_sum": 1.08324,
+          "vle_shap_share": 0.330412
+        },
+        "30-40%": {
+          "academic_mean_abs_shap_sum": 1.552417,
+          "academic_shap_share": 0.488039,
+          "flagged_ci_95": [
+            0.471088,
+            0.557015
+          ],
+          "flagged_rate": 0.517007,
+          "fpr": 0.320359,
+          "fpr_ci_95": [
+            0.268691,
+            0.373279
+          ],
+          "mean_assessment_score": 64.8524,
+          "mean_total_vle_clicks": 556.8,
+          "module_mean_abs_shap_sum": 0.581327,
+          "n": 588,
+          "positive_rate": 0.431973,
+          "roc_auc": 0.824385,
+          "tpr": 0.775591,
+          "tpr_ci_95": [
+            0.71967,
+            0.828455
+          ],
+          "vle_mean_abs_shap_sum": 1.047187,
+          "vle_shap_share": 0.329208
+        },
+        "40-50%": {
+          "academic_mean_abs_shap_sum": 1.546149,
+          "academic_shap_share": 0.489324,
+          "flagged_ci_95": [
+            0.453291,
+            0.538437
+          ],
+          "flagged_rate": 0.499086,
+          "fpr": 0.290221,
+          "fpr_ci_95": [
+            0.239123,
+            0.340285
+          ],
+          "mean_assessment_score": 65.7204,
+          "mean_total_vle_clicks": 564.33,
+          "module_mean_abs_shap_sum": 0.580394,
+          "n": 547,
+          "positive_rate": 0.420475,
+          "roc_auc": 0.827363,
+          "tpr": 0.786957,
+          "tpr_ci_95": [
+            0.735836,
+            0.83623
+          ],
+          "vle_mean_abs_shap_sum": 1.033223,
+          "vle_shap_share": 0.326994
+        },
+        "50-60%": {
+          "academic_mean_abs_shap_sum": 1.567486,
+          "academic_shap_share": 0.485375,
+          "flagged_ci_95": [
+            0.462302,
+            0.547619
+          ],
+          "flagged_rate": 0.501984,
+          "fpr": 0.309028,
+          "fpr_ci_95": [
+            0.255861,
+            0.363643
+          ],
+          "mean_assessment_score": 67.2699,
+          "mean_total_vle_clicks": 569.01,
+          "module_mean_abs_shap_sum": 0.600694,
+          "n": 504,
+          "positive_rate": 0.428571,
+          "roc_auc": 0.823929,
+          "tpr": 0.759259,
+          "tpr_ci_95": [
+            0.69969,
+            0.814563
+          ],
+          "vle_mean_abs_shap_sum": 1.061251,
+          "vle_shap_share": 0.328618
+        },
+        "60-70%": {
+          "academic_mean_abs_shap_sum": 1.535903,
+          "academic_shap_share": 0.492831,
+          "flagged_ci_95": [
+            0.403747,
+            0.497819
+          ],
+          "flagged_rate": 0.454139,
+          "fpr": 0.275618,
+          "fpr_ci_95": [
+            0.229119,
+            0.325442
+          ],
+          "mean_assessment_score": 68.0864,
+          "mean_total_vle_clicks": 591.05,
+          "module_mean_abs_shap_sum": 0.547694,
+          "n": 447,
+          "positive_rate": 0.36689,
+          "roc_auc": 0.827502,
+          "tpr": 0.762195,
+          "tpr_ci_95": [
+            0.7,
+            0.833342
+          ],
+          "vle_mean_abs_shap_sum": 1.032896,
+          "vle_shap_share": 0.331429
+        },
+        "70-80%": {
+          "academic_mean_abs_shap_sum": 1.5462,
+          "academic_shap_share": 0.484403,
+          "flagged_ci_95": [
+            0.3984,
+            0.482395
+          ],
+          "flagged_rate": 0.443709,
+          "fpr": 0.262238,
+          "fpr_ci_95": [
+            0.210785,
+            0.304359
+          ],
+          "mean_assessment_score": 66.1677,
+          "mean_total_vle_clicks": 597.94,
+          "module_mean_abs_shap_sum": 0.580102,
+          "n": 453,
+          "positive_rate": 0.368653,
+          "roc_auc": 0.829771,
+          "tpr": 0.754491,
+          "tpr_ci_95": [
+            0.687987,
+            0.806185
+          ],
+          "vle_mean_abs_shap_sum": 1.065671,
+          "vle_shap_share": 0.33386
+        },
+        "80-90%": {
+          "academic_mean_abs_shap_sum": 1.518961,
+          "academic_shap_share": 0.48705,
+          "flagged_ci_95": [
+            0.390919,
+            0.479754
+          ],
+          "flagged_rate": 0.435897,
+          "fpr": 0.261905,
+          "fpr_ci_95": [
+            0.215625,
+            0.319576
+          ],
+          "mean_assessment_score": 70.6061,
+          "mean_total_vle_clicks": 581.74,
+          "module_mean_abs_shap_sum": 0.57018,
+          "n": 468,
+          "positive_rate": 0.371795,
+          "roc_auc": 0.820608,
+          "tpr": 0.729885,
+          "tpr_ci_95": [
+            0.662123,
+            0.797466
+          ],
+          "vle_mean_abs_shap_sum": 1.029552,
+          "vle_shap_share": 0.330123
+        },
+        "90-100%": {
+          "academic_mean_abs_shap_sum": 1.531447,
+          "academic_shap_share": 0.487567,
+          "flagged_ci_95": [
+            0.355778,
+            0.442849
+          ],
+          "flagged_rate": 0.398169,
+          "fpr": 0.217993,
+          "fpr_ci_95": [
+            0.171445,
+            0.26611
+          ],
+          "mean_assessment_score": 70.9087,
+          "mean_total_vle_clicks": 610.55,
+          "module_mean_abs_shap_sum": 0.579965,
+          "n": 437,
+          "positive_rate": 0.338673,
+          "roc_auc": 0.841579,
+          "tpr": 0.75,
+          "tpr_ci_95": [
+            0.679002,
+            0.815243
+          ],
+          "vle_mean_abs_shap_sum": 1.029586,
+          "vle_shap_share": 0.32779
+        },
+        "Missing": {
+          "academic_mean_abs_shap_sum": 1.499262,
+          "academic_shap_share": 0.486097,
+          "flagged_ci_95": [
+            0.356828,
+            0.475771
+          ],
+          "flagged_rate": 0.414097,
+          "fpr": 0.316092,
+          "fpr_ci_95": [
+            0.25944,
+            0.381241
+          ],
+          "mean_assessment_score": 75.8297,
+          "mean_total_vle_clicks": 818.73,
+          "module_mean_abs_shap_sum": 0.514652,
+          "n": 227,
+          "positive_rate": 0.23348,
+          "roc_auc": 0.780254,
+          "tpr": 0.735849,
+          "tpr_ci_95": [
+            0.620625,
+            0.852717
+          ],
+          "vle_mean_abs_shap_sum": 1.070369,
+          "vle_shap_share": 0.34704
+        }
+      }
+    },
+    "region": {
+      "subgroup_count": 13,
+      "subgroups": {
+        "East Anglian Region": {
+          "academic_mean_abs_shap_sum": 1.509146,
+          "academic_shap_share": 0.479114,
+          "flagged_ci_95": [
+            0.421793,
+            0.500044
+          ],
+          "flagged_rate": 0.458699,
+          "fpr": 0.272472,
+          "fpr_ci_95": [
+            0.230949,
+            0.319143
+          ],
+          "mean_assessment_score": 64.8701,
+          "mean_total_vle_clicks": 549.53,
+          "module_mean_abs_shap_sum": 0.622677,
+          "n": 569,
+          "positive_rate": 0.374341,
+          "roc_auc": 0.8321,
+          "tpr": 0.769953,
+          "tpr_ci_95": [
+            0.714284,
+            0.81994
+          ],
+          "vle_mean_abs_shap_sum": 1.018044,
+          "vle_shap_share": 0.323202
+        },
+        "East Midlands Region": {
+          "academic_mean_abs_shap_sum": 1.572065,
+          "academic_shap_share": 0.48435,
+          "flagged_ci_95": [
+            0.426136,
+            0.52706
+          ],
+          "flagged_rate": 0.474432,
+          "fpr": 0.264423,
+          "fpr_ci_95": [
+            0.212742,
+            0.331684
+          ],
+          "mean_assessment_score": 64.6275,
+          "mean_total_vle_clicks": 550.62,
+          "module_mean_abs_shap_sum": 0.619916,
+          "n": 352,
+          "positive_rate": 0.409091,
+          "roc_auc": 0.839109,
+          "tpr": 0.777778,
+          "tpr_ci_95": [
+            0.706085,
+            0.849375
+          ],
+          "vle_mean_abs_shap_sum": 1.053743,
+          "vle_shap_share": 0.324656
+        },
+        "Ireland": {
+          "academic_mean_abs_shap_sum": 1.531118,
+          "academic_shap_share": 0.500718,
+          "flagged_ci_95": [
+            0.357759,
+            0.487069
+          ],
+          "flagged_rate": 0.422414,
+          "fpr": 0.289474,
+          "fpr_ci_95": [
+            0.204579,
+            0.359752
+          ],
+          "mean_assessment_score": 75.0052,
+          "mean_total_vle_clicks": 584.82,
+          "module_mean_abs_shap_sum": 0.504427,
+          "n": 232,
+          "positive_rate": 0.344828,
+          "roc_auc": 0.806702,
+          "tpr": 0.675,
+          "tpr_ci_95": [
+            0.563638,
+            0.771429
+          ],
+          "vle_mean_abs_shap_sum": 1.022298,
+          "vle_shap_share": 0.33432
+        },
+        "London Region": {
+          "academic_mean_abs_shap_sum": 1.586146,
+          "academic_shap_share": 0.478946,
+          "flagged_ci_95": [
+            0.518887,
+            0.600398
+          ],
+          "flagged_rate": 0.55666,
+          "fpr": 0.351449,
+          "fpr_ci_95": [
+            0.299717,
+            0.41283
+          ],
+          "mean_assessment_score": 57.7468,
+          "mean_total_vle_clicks": 496.92,
+          "module_mean_abs_shap_sum": 0.654606,
+          "n": 503,
+          "positive_rate": 0.451292,
+          "roc_auc": 0.824323,
+          "tpr": 0.806167,
+          "tpr_ci_95": [
+            0.757705,
+            0.85213
+          ],
+          "vle_mean_abs_shap_sum": 1.070989,
+          "vle_shap_share": 0.323392
+        },
+        "North Region": {
+          "academic_mean_abs_shap_sum": 1.524745,
+          "academic_shap_share": 0.481107,
+          "flagged_ci_95": [
+            0.404605,
+            0.509868
+          ],
+          "flagged_rate": 0.457237,
+          "fpr": 0.290816,
+          "fpr_ci_95": [
+            0.231156,
+            0.354705
+          ],
+          "mean_assessment_score": 69.749,
+          "mean_total_vle_clicks": 717.75,
+          "module_mean_abs_shap_sum": 0.564941,
+          "n": 304,
+          "positive_rate": 0.355263,
+          "roc_auc": 0.820129,
+          "tpr": 0.759259,
+          "tpr_ci_95": [
+            0.688989,
+            0.829751
+          ],
+          "vle_mean_abs_shap_sum": 1.079554,
+          "vle_shap_share": 0.340635
+        },
+        "North Western Region": {
+          "academic_mean_abs_shap_sum": 1.584029,
+          "academic_shap_share": 0.480962,
+          "flagged_ci_95": [
+            0.495305,
+            0.592782
+          ],
+          "flagged_rate": 0.546948,
+          "fpr": 0.333333,
+          "fpr_ci_95": [
+            0.265425,
+            0.405419
+          ],
+          "mean_assessment_score": 59.934,
+          "mean_total_vle_clicks": 512.25,
+          "module_mean_abs_shap_sum": 0.63467,
+          "n": 426,
+          "positive_rate": 0.492958,
+          "roc_auc": 0.816468,
+          "tpr": 0.766667,
+          "tpr_ci_95": [
+            0.703237,
+            0.82942
+          ],
+          "vle_mean_abs_shap_sum": 1.07476,
+          "vle_shap_share": 0.326332
+        },
+        "Scotland": {
+          "academic_mean_abs_shap_sum": 1.604295,
+          "academic_shap_share": 0.498103,
+          "flagged_ci_95": [
+            0.471343,
+            0.554094
+          ],
+          "flagged_rate": 0.511924,
+          "fpr": 0.271903,
+          "fpr_ci_95": [
+            0.229923,
+            0.321541
+          ],
+          "mean_assessment_score": 67.771,
+          "mean_total_vle_clicks": 629.07,
+          "module_mean_abs_shap_sum": 0.537184,
+          "n": 629,
+          "positive_rate": 0.473768,
+          "roc_auc": 0.838891,
+          "tpr": 0.778523,
+          "tpr_ci_95": [
+            0.730895,
+            0.823373
+          ],
+          "vle_mean_abs_shap_sum": 1.07933,
+          "vle_shap_share": 0.335111
+        },
+        "South East Region": {
+          "academic_mean_abs_shap_sum": 1.531673,
+          "academic_shap_share": 0.484751,
+          "flagged_ci_95": [
+            0.402941,
+            0.502941
+          ],
+          "flagged_rate": 0.45,
+          "fpr": 0.285714,
+          "fpr_ci_95": [
+            0.228242,
+            0.348747
+          ],
+          "mean_assessment_score": 67.6511,
+          "mean_total_vle_clicks": 635.11,
+          "module_mean_abs_shap_sum": 0.598299,
+          "n": 340,
+          "positive_rate": 0.361765,
+          "roc_auc": 0.807426,
+          "tpr": 0.739837,
+          "tpr_ci_95": [
+            0.662677,
+            0.803488
+          ],
+          "vle_mean_abs_shap_sum": 1.029742,
+          "vle_shap_share": 0.325897
+        },
+        "South Region": {
+          "academic_mean_abs_shap_sum": 1.531025,
+          "academic_shap_share": 0.485419,
+          "flagged_ci_95": [
+            0.437751,
+            0.52008
+          ],
+          "flagged_rate": 0.481928,
+          "fpr": 0.300319,
+          "fpr_ci_95": [
+            0.248437,
+            0.348708
+          ],
+          "mean_assessment_score": 67.5973,
+          "mean_total_vle_clicks": 563.47,
+          "module_mean_abs_shap_sum": 0.585735,
+          "n": 498,
+          "positive_rate": 0.371486,
+          "roc_auc": 0.824687,
+          "tpr": 0.789189,
+          "tpr_ci_95": [
+            0.731497,
+            0.843029
+          ],
+          "vle_mean_abs_shap_sum": 1.037267,
+          "vle_shap_share": 0.328871
+        },
+        "South West Region": {
+          "academic_mean_abs_shap_sum": 1.545153,
+          "academic_shap_share": 0.486274,
+          "flagged_ci_95": [
+            0.431604,
+            0.518868
+          ],
+          "flagged_rate": 0.478774,
+          "fpr": 0.281746,
+          "fpr_ci_95": [
+            0.22741,
+            0.337508
+          ],
+          "mean_assessment_score": 66.0253,
+          "mean_total_vle_clicks": 556.9,
+          "module_mean_abs_shap_sum": 0.593471,
+          "n": 424,
+          "positive_rate": 0.40566,
+          "roc_auc": 0.854547,
+          "tpr": 0.767442,
+          "tpr_ci_95": [
+            0.694113,
+            0.824863
+          ],
+          "vle_mean_abs_shap_sum": 1.038913,
+          "vle_shap_share": 0.326955
+        },
+        "Wales": {
+          "academic_mean_abs_shap_sum": 1.602694,
+          "academic_shap_share": 0.496593,
+          "flagged_ci_95": [
+            0.492776,
+            0.589235
+          ],
+          "flagged_rate": 0.541076,
+          "fpr": 0.295455,
+          "fpr_ci_95": [
+            0.229666,
+            0.359938
+          ],
+          "mean_assessment_score": 66.6116,
+          "mean_total_vle_clicks": 463.92,
+          "module_mean_abs_shap_sum": 0.542119,
+          "n": 353,
+          "positive_rate": 0.501416,
+          "roc_auc": 0.848405,
+          "tpr": 0.785311,
+          "tpr_ci_95": [
+            0.720164,
+            0.841687
+          ],
+          "vle_mean_abs_shap_sum": 1.082564,
+          "vle_shap_share": 0.335432
+        },
+        "West Midlands Region": {
+          "academic_mean_abs_shap_sum": 1.555997,
+          "academic_shap_share": 0.486011,
+          "flagged_ci_95": [
+            0.447794,
+            0.552206
+          ],
+          "flagged_rate": 0.5,
+          "fpr": 0.311628,
+          "fpr_ci_95": [
+            0.251162,
+            0.377398
+          ],
+          "mean_assessment_score": 67.2631,
+          "mean_total_vle_clicks": 582.37,
+          "module_mean_abs_shap_sum": 0.569427,
+          "n": 374,
+          "positive_rate": 0.425134,
+          "roc_auc": 0.797104,
+          "tpr": 0.754717,
+          "tpr_ci_95": [
+            0.688754,
+            0.822406
+          ],
+          "vle_mean_abs_shap_sum": 1.076141,
+          "vle_shap_share": 0.33613
+        },
+        "Yorkshire Region": {
+          "academic_mean_abs_shap_sum": 1.55315,
+          "academic_shap_share": 0.488243,
+          "flagged_ci_95": [
+            0.392027,
+            0.503405
+          ],
+          "flagged_rate": 0.448505,
+          "fpr": 0.207101,
+          "fpr_ci_95": [
+            0.148456,
+            0.27275
+          ],
+          "mean_assessment_score": 65.4398,
+          "mean_total_vle_clicks": 610.9,
+          "module_mean_abs_shap_sum": 0.580665,
+          "n": 301,
+          "positive_rate": 0.438538,
+          "roc_auc": 0.850099,
+          "tpr": 0.757576,
+          "tpr_ci_95": [
+            0.674333,
+            0.826169
+          ],
+          "vle_mean_abs_shap_sum": 1.047284,
+          "vle_shap_share": 0.329221
+        }
+      }
+    }
+  },
+  "global_threshold_sensitivity": [
+    {
+      "highest_education_max_dp_gap": 0.257849,
+      "highest_education_max_fpr_gap": 0.132098,
+      "highest_education_max_tpr_gap": 0.218673,
+      "imd_band_max_dp_gap": 0.176086,
+      "imd_band_max_fpr_gap": 0.145659,
+      "imd_band_max_tpr_gap": 0.136984,
+      "overall_balanced_accuracy": 0.706086,
+      "overall_f1": 0.695465,
+      "overall_flagged_rate": 0.631668,
+      "region_max_dp_gap": 0.164316,
+      "region_max_fpr_gap": 0.162486,
+      "region_max_tpr_gap": 0.100291,
+      "threshold": 0.25
+    },
+    {
+      "highest_education_max_dp_gap": 0.239899,
+      "highest_education_max_fpr_gap": 0.091675,
+      "highest_education_max_tpr_gap": 0.228501,
+      "imd_band_max_dp_gap": 0.193403,
+      "imd_band_max_fpr_gap": 0.128737,
+      "imd_band_max_tpr_gap": 0.078616,
+      "overall_balanced_accuracy": 0.734172,
+      "overall_f1": 0.707742,
+      "overall_flagged_rate": 0.522337,
+      "region_max_dp_gap": 0.150935,
+      "region_max_fpr_gap": 0.141656,
+      "region_max_tpr_gap": 0.128194,
+      "threshold": 0.3
+    },
+    {
+      "highest_education_max_dp_gap": 0.188828,
+      "highest_education_max_fpr_gap": 0.18947,
+      "highest_education_max_tpr_gap": 0.219902,
+      "imd_band_max_dp_gap": 0.189283,
+      "imd_band_max_fpr_gap": 0.110896,
+      "imd_band_max_tpr_gap": 0.079058,
+      "overall_balanced_accuracy": 0.73999,
+      "overall_f1": 0.709531,
+      "overall_flagged_rate": 0.4918,
+      "region_max_dp_gap": 0.134246,
+      "region_max_fpr_gap": 0.144349,
+      "region_max_tpr_gap": 0.131167,
+      "threshold": 0.36
+    },
+    {
+      "highest_education_max_dp_gap": 0.231131,
+      "highest_education_max_fpr_gap": 0.138138,
+      "highest_education_max_tpr_gap": 0.265356,
+      "imd_band_max_dp_gap": 0.189402,
+      "imd_band_max_fpr_gap": 0.093149,
+      "imd_band_max_tpr_gap": 0.09572,
+      "overall_balanced_accuracy": 0.742348,
+      "overall_f1": 0.704932,
+      "overall_flagged_rate": 0.443732,
+      "region_max_dp_gap": 0.104965,
+      "region_max_fpr_gap": 0.125504,
+      "region_max_tpr_gap": 0.099615,
+      "threshold": 0.4
+    },
+    {
+      "highest_education_max_dp_gap": 0.31044,
+      "highest_education_max_fpr_gap": 0.089284,
+      "highest_education_max_tpr_gap": 0.283784,
+      "imd_band_max_dp_gap": 0.194645,
+      "imd_band_max_fpr_gap": 0.08428,
+      "imd_band_max_tpr_gap": 0.100936,
+      "overall_balanced_accuracy": 0.749635,
+      "overall_f1": 0.704206,
+      "overall_flagged_rate": 0.386805,
+      "region_max_dp_gap": 0.093258,
+      "region_max_fpr_gap": 0.109918,
+      "region_max_tpr_gap": 0.063938,
+      "threshold": 0.45
+    },
+    {
+      "highest_education_max_dp_gap": 0.31044,
+      "highest_education_max_fpr_gap": 0.088297,
+      "highest_education_max_tpr_gap": 0.283784,
+      "imd_band_max_dp_gap": 0.194645,
+      "imd_band_max_fpr_gap": 0.086693,
+      "imd_band_max_tpr_gap": 0.100936,
+      "overall_balanced_accuracy": 0.749573,
+      "overall_f1": 0.704067,
+      "overall_flagged_rate": 0.386428,
+      "region_max_dp_gap": 0.093258,
+      "region_max_fpr_gap": 0.109918,
+      "region_max_tpr_gap": 0.063938,
+      "threshold": 0.5
+    }
+  ],
+  "holdout_rows_audited": 5305,
+  "input_checksums_sha256": {
+    "fairness_metadata.parquet": "75d074eebe85d4055701c193d48a82c3cf7fba463b1fbba683335d664272a8c8",
+    "t56_track_a_holdout_predictions.parquet": "dfc65ddd2e0b662a73b7de0cc4607bafbb0c8ff8ab6a3df47d3beae4d87fd0b1",
+    "tier1_features_t56.parquet": "a08032437386e2865959e0d5ccfd62c7a43bf33b818cd32a192ebc6f323f051c"
+  },
+  "limitations_and_confounding": [
+    "Subgroup base-rate differences (e.g., highest_education positive_rate varies substantially) induce demographic parity gaps even under calibrated demographic-free predictions.",
+    "Small subgroups (No Formal quals n=49, Post Graduate Qualification n=49) exhibit wide 95% bootstrap confidence intervals.",
+    "Observational OULAD features (e.g., studied_credits, prior attempts, module selection) correlate with socioeconomic/educational background."
+  ],
+  "output_table_sha256": "56533406e3de8ef529326cd2826c8abcf5a757c0778af356c9dd913165386d7b",
+  "phase": "7.5.5-P5-S3",
+  "pii_exported": false,
+  "release_version": "v1.2.0"
+}

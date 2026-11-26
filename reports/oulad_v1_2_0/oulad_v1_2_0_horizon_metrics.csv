@@ -1,0 +1,4 @@
+horizon,best_model,track_a_roc_auc,track_a_roc_auc_ci_low,track_a_roc_auc_ci_high,track_a_pr_auc,track_a_f1,track_a_brier,track_b_2014B_full_auc,track_b_2014B_disjoint_auc,track_b_2014J_full_auc,track_b_2014J_disjoint_auc,track_b_2014J_disjoint_ccc_auc,track_b_2014J_disjoint_known_auc,pre_cutoff_withdrawn_rows,pre_cutoff_flagged_rate
+T28,catboost,0.787887,0.775946,0.800317,0.764568,0.688119,0.182388,0.769314,0.76023,0.740228,0.731848,0.787779,0.724987,5055,0.985955
+T56,catboost,0.829263,0.818026,0.839344,0.800634,0.709531,0.161609,0.81676,0.81004,0.804645,0.799205,0.822323,0.793466,6071,0.992917
+T84,catboost,0.853999,0.842871,0.863306,0.822692,0.734339,0.146417,0.856037,0.853527,0.817742,0.812429,0.839488,0.807458,6869,0.986752
